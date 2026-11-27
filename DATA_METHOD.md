@@ -1,7 +1,7 @@
 # CityMETER · Tourism — data and method
 
 How `data/tourism.json` is built, what one row and one figure mean, and what the demo never claims. Every number below
-is a snapshot of release 0.1.0 (built 2026-11-27 from the research master read the same day); the page computes
+is a snapshot of release 0.1.1 (the data of 0.1.0, built 2026-11-27 from the research master read the same day); the page computes
 everything from the data at run time, so these are fixtures, not constants.
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร

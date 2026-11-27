@@ -1,4 +1,4 @@
-# CityMETER Tourism — Product Brief (0.1.0)
+# CityMETER Tourism — Product Brief (0.1.1)
 
 คำถามเดียวของหน้า: **แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร** (G0 ร่างจากคำขอของเจ้าของ รอยืนยัน) ฉบับเครื่องอ่าน: `product-brief.json` · ผู้ใช้และกลยุทธ์: `../PRODUCT_STATEMENT.md` · ที่มาของตัวเลข: `../DATA_METHOD.md`
 

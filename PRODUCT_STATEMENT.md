@@ -8,8 +8,8 @@ Winning strategy ของชุดข้อมูลนี้ เขียน�
 |---|---|
 | Parent product | CityMETER (City Intelligence Base Layer ของ Landometer) · แกน Location (ทะเบียนกลาง `research.TH.tourism_supply` / Location / TH, เจ้าของยืนยันกลุ่ม 27 พ.ย. 2569) · production dataset code `tourism` ชั้น Supply (`https://landometer.com/v3/citymeter?d=tourism`) |
 | Feature / dataset | Tourism — แหล่งท่องเที่ยว กิจกรรม และชุมชนท่องเที่ยวทั่วประเทศไทย ระดับเขต/อำเภอ พร้อมบริบทรถไฟฟ้าและสิ่งที่อยู่รอบแต่ละจุด |
-| รุ่นเอกสาร | 0.1.0 · 27 พฤศจิกายน 2569 |
-| สถานะ | Public demo รุ่น 0.1.0 บน GitHub Pages (`https://montri-th.github.io/tourism/`, noindex) · ชุดข้อมูลเป็น research master ที่อ่านกลับจาก CityMETER production ไม่ใช่สำมะโน · สิทธิ์เผยแพร่ซ้ำในชีตยังเป็น `review_required` |
+| รุ่นเอกสาร | 0.1.1 · 27 พฤศจิกายน 2569 |
+| สถานะ | Public demo รุ่น 0.1.1 บน GitHub Pages (`https://montri-th.github.io/tourism/`, noindex) · ชุดข้อมูลเป็น research master ที่อ่านกลับจาก CityMETER production ไม่ใช่สำมะโน · สิทธิ์เผยแพร่ซ้ำในชีตยังเป็น `review_required` |
 | ผู้รับผิดชอบ | Landometer · CityMETER (owner: Montri) |
 | ผู้ใช้หลัก (Hypothesis จนกว่าจะทดสอบ §7) | สำนักงานการท่องเที่ยวและกีฬาจังหวัด ททท. สำนักงานภาค และ อปท. ที่วางแผนส่งเสริมการท่องเที่ยว · ผู้พัฒนาโครงการโรงแรม ค้าปลีก และอาหารที่อ่านทำเลรอบแหล่งท่องเที่ยวและสถานที่จัดงาน · ผู้จัดงานและเจ้าของสถานที่จัดงาน · หน่วยงานและเครือข่ายท่องเที่ยวโดยชุมชน |
 | ชุดข้อมูลที่ใช้ร่วม | CityMETER · Transit (สถานีราง release `transit-data-2026-10-31-r1`, `meta.context.rail`) · CityMETER · Hotel (ลิงก์ “ที่พักในพื้นที่นี้” ระดับเขต/อำเภอ) · ขอบเขตและอาคาร CityMETER production |

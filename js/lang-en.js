@@ -80,6 +80,8 @@ export default {
     'แสดงหรือซ่อนที่มาของแผนที่': 'Show or hide the map sources',
     'ปิด': 'Close',
     'ขอบเขตปกครอง:': 'Administrative boundaries:',
+    // The map's credit line (MapLibre joins the credits with “ | ”): the buildings credit of js/massing.js.
+    '| อาคาร:': '| Buildings:',
     'ชื่อกลางแผนที่': 'Names on the map',
     'หมุดบนแผนที่ ใช้ลูกศรเลือกหมุดถัดไป': 'Pins on the map; use the arrow keys to move to the next pin',
     'จังหวัดบนแผนที่': 'Provinces on the map',

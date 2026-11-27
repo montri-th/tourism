@@ -1,6 +1,6 @@
 # CityMETER · Tourism
 
-> Tourism supply records across Thailand by district (เขต/อำเภอ): attractions, activities and tourism communities as CityMETER production lists them (Attraction, Activity and Community Supply), read back in full by the research team, one account at a time, with straight-line distance to rail stations (CityMETER Transit) and what lies around each record within 1 km. A Landometer CityMETER public demo, release 0.1.0 (2026-11-27). Research master read 2026-11-27.
+> Tourism supply records across Thailand by district (เขต/อำเภอ): attractions, activities and tourism communities as CityMETER production lists them (Attraction, Activity and Community Supply), read back in full by the research team, one account at a time, with straight-line distance to rail stations (CityMETER Transit) and what lies around each record within 1 km. A Landometer CityMETER public demo, release 0.1.1 (2026-11-27). Research master read 2026-11-27.
 
 What one figure means:
 - attractions (แห่ง) = rows of 01_ATTRACTIONS: attraction records as CityMETER production lists them (production describes them as TAT-listed). Whether a place is open today is not checked; not a census of places open to visitors.
@@ -10,7 +10,7 @@ What one figure means:
 - districts = CityMETER production districts under the record's point (codes as in https://landometer.com/v3/citymeter/{province}/D/{district}?d=tourism); the province is always the source's.
 - distances = straight lines between points, not routes, travel times or catchments.
 
-Snapshot (release 0.1.0; fixtures, recompute from data):
+Snapshot (release 0.1.1, figures of 0.1.0; fixtures, recompute from data):
 - 8,454 attractions, 6,379 activities, 2,016 communities (five source records named as system tests are left out and listed); every row has a point.
 - Attractions: 25% of Bangkok's 626 attractions are in Phra Nakhon, Pathum Wan and Dusit (154); 30% of those are within 500 m of an operating rail station, against 28% in the rest of Bangkok; the district with the most attractions is Mueang Chiang Mai (111).
 - Activities: 88% of Chiang Mai's 812 activity rounds are in Mueang Chiang Mai, Mae Rim and San Kamphaeng (716).

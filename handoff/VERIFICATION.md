@@ -1,6 +1,6 @@
-# CityMETER Tourism 0.1.0 — verification
+# CityMETER Tourism 0.1.1 — verification
 
-Release 0.1.0 · 27 พ.ย. 2569 · research master read 2026-11-27 (export SHA-256 `c43868f3…1411ef`) · cache tag `?v=20261127-r1` · citymeter-shell 0.6.6.
+Release 0.1.1 · 27 พ.ย. 2569 (0.1.0 the same day, commit `6509d49`) · research master read 2026-11-27 (export SHA-256 `c43868f3…1411ef`) · cache tag `?v=20261127-r2` · citymeter-shell 0.6.6.
 
 Each section says what was checked, where and with what result. Local results are not proof of the live site; §5 holds the live checks.
 
@@ -26,7 +26,10 @@ https://landometer.com/v3/citymeter?d=tourism opens the Tourism dataset (Demand 
 
 ## 5. Live
 
-Pending at the time of the first commit; filled after GitHub Pages serves the release (`npm run verify:live` and a live walk).
+GitHub Pages from `main` / root, enabled 2026-11-27 in the repository settings (the GitHub API path for Pages is not open to this session's proxy).
+
+- **0.1.0 (`6509d49`):** `npm run verify:live` — 256 published files and `/` equal the repository bytes (256 ok, 0 failed). Walk in Claude in Chrome (the owner's Chrome, dark theme, real basemap): the first finding as in §1; an attraction (พิพิธภัณฑ์วัดพระศรีรัตนศาสดาราม) opens the two-point building view on the CityMETER Building V4 building under its pin (“อาคารที่หมุดอยู่”, x-ray), around 1 km, terrain 13 m; an activity at Central Festival Chiang Mai opens the mall's building with its 59 rounds in local slots (“อีก 113 รายการในอาคารนี้”); a community (กุฎีขาว, English) fits the ground round its reference point with no building view and no Street View; the dataset picker lists Tourism under Location; 393 × 740 frames on the same origin (`?lean=phone`, English attractions and Thai activities) keep the finding, the account switch and the legend in one dock above the credits. One string was left Thai on an English page — the buildings credit of the map (“| อาคาร:”); 0.1.1 translates it.
+- **0.1.1:** recorded below after the push.
 
 ## 6. Not verified
 
