@@ -29,7 +29,7 @@ https://landometer.com/v3/citymeter?d=tourism opens the Tourism dataset (Demand 
 GitHub Pages from `main` / root, enabled 2026-11-27 in the repository settings (the GitHub API path for Pages is not open to this session's proxy).
 
 - **0.1.0 (`6509d49`):** `npm run verify:live` — 256 published files and `/` equal the repository bytes (256 ok, 0 failed). Walk in Claude in Chrome (the owner's Chrome, dark theme, real basemap): the first finding as in §1; an attraction (พิพิธภัณฑ์วัดพระศรีรัตนศาสดาราม) opens the two-point building view on the CityMETER Building V4 building under its pin (“อาคารที่หมุดอยู่”, x-ray), around 1 km, terrain 13 m; an activity at Central Festival Chiang Mai opens the mall's building with its 59 rounds in local slots (“อีก 113 รายการในอาคารนี้”); a community (กุฎีขาว, English) fits the ground round its reference point with no building view and no Street View; the dataset picker lists Tourism under Location; 393 × 740 frames on the same origin (`?lean=phone`, English attractions and Thai activities) keep the finding, the account switch and the legend in one dock above the credits. One string was left Thai on an English page — the buildings credit of the map (“| อาคาร:”); 0.1.1 translates it.
-- **0.1.1:** recorded below after the push.
+- **0.1.1 (`08d2f74`):** `npm run verify:live` — 256 ok, 0 failed. The English page of the same attraction loads `?v=20261127-r2`, its map credit reads “Administrative boundaries: CityMETER | Buildings: CityMETER Building V4 | OpenFreeMap © OpenMapTiles Data from OpenStreetMap”, and `window.__citymeterI18n.missing` is empty.
 
 ## 6. Not verified
 
