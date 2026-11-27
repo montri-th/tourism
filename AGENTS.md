@@ -25,10 +25,11 @@ Carried over from CityMETER · Hotel 0.7.5 (montri-th/hotel @1cdd2e3, citymeter-
 
 - Every page carries `<meta name="robots" content="noindex, nofollow">` (owner 2026-11-08: no search-engine indexing of the demos, developers may still build on them); no sitemap, no robots.txt block, no canonical to landometer.com. `tests/discovery-and-group.test.js` guards this.
 - The panel eyebrow `CITYMETER · LOCATION` follows the dataset registry (`R01_DATASETS.dataset_group` of `research.TH.tourism_supply`, owner_confirmed_tourism_supply_location_2026-11-27). Change it only when the registry changes.
+- The registry binds `research.TH.tourism_supply` to the production code `tourism` (`product_dataset_id`, written 2026-11-27 after the owner chose “ใส่ tourism (Recommended)”), the code this page writes as `d`; its row names this site and repository (`demo_web_url`, `demo_repository_url`).
 
 ## Shared shell
 
-- `js/shell/` is citymeter-shell (0.6.6 since this release; `js/shell/manifest.json` names the version), the same bytes in every CityMETER demo. Never edit it in one repository: change it everywhere and rebuild the manifest from the bytes (`tests/shell.test.js`, the same file everywhere). 0.6.6 adds Tourism to the dataset picker (Location, with English); everything else is 0.6.5's bytes.
+- `js/shell/` is citymeter-shell (0.6.6 since this release; `js/shell/manifest.json` names the version), the same bytes in every CityMETER demo. Never edit it in one repository: change it everywhere and rebuild the manifest from the bytes (`tests/shell.test.js`, the same file everywhere). 0.6.6 adds Tourism to the dataset picker (Location, with English); everything else is 0.6.5's bytes. Every demo of the family runs 0.6.6 since 2026-11-27 (17 repositories and the hub merged together after the owner chose “Merge ทั้งชุดและเผยแพร่ (Recommended)”), so every dataset picker on citymeter.pages.dev lists Tourism.
 - Adding, moving or renaming a demo goes through the family sync (skill `citymeter-demo-family-sync`): the picker in every repository, the hub (montri-th/CityMETER `demos/`), the Pages deploy (montri-th/citymeter-pages-deploy) and the showcase, one owner approval for the set; merging to `main` is production.
 
 ## Release and publication
