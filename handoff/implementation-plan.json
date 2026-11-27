@@ -1,0 +1,393 @@
+{
+  "$schema": "./handoff.schema.json",
+  "schemaVersion": "1.5.0",
+  "productId": "citymeter-tourism",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-11-27",
+  "documentType": "implementation-plan",
+  "architecture": {
+    "runtime": "static site (GitHub Pages), ES modules with an import map, no build step; Node ≥ 20 for tests, Python 3 for data builds",
+    "commands": {
+      "test": "node --test tests/*.test.js",
+      "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+      "build:base": "python3 -I scripts/fetch-base.py --help",
+      "build:boundaries": "python3 -I scripts/build-boundaries.py --help",
+      "build:receipts": "python3 -I scripts/build-receipts.py --help",
+      "build:data": "python3 -I scripts/build-data.py --help",
+      "check:lds": "node scripts/check-lds-parity.mjs",
+      "handoff:manifest": "node scripts/build-handoff.mjs",
+      "handoff:bundle": "node scripts/build-handoff.mjs --zip dist/CityMETER-Tourism-Developer-Handoff.zip",
+      "verify:live": "node scripts/verify-live.mjs",
+      "build:units": "python3 -I scripts/build-building-units.py --help"
+    },
+    "libraries": {
+      "maplibre": "MapLibre GL JS 5.6.2 (unpkg, pinned; js/shell/maplibre-guard.js)",
+      "earcut": "js/vendor/earcut.js (ISC)",
+      "tiles": "OpenFreeMap planet (OpenMapTiles schema)"
+    },
+    "modules": {
+      "js/app.js": "state, row scopes, focus modes, URL (shared grammar), panel routing, map wiring, account switch",
+      "js/model.js": "decodeDataset, accounts (METRICS), filters, summaries, years, links",
+      "js/area-insight.js": "first Aha per account",
+      "js/areas.js": "area index, frames, level words",
+      "js/map-layers.js": "choropleth and quiet layers",
+      "js/provinces.js": "province frames below zoom 8",
+      "js/pins.js": "symbols, local slots for shared points, HTML pins",
+      "js/labels.js": "names near the middle of the view",
+      "js/stations.js": "CityMETER Transit rings and radius",
+      "js/profile-model.js": "panel models, nearbyOf (1 km), station radius",
+      "js/panel.js": "panel views and provenance",
+      "js/charts.js": "three chart views",
+      "js/chart-model.js": "chart models",
+      "js/scales.js": "LDS count ramp",
+      "js/cues.js": "group → LDS series",
+      "js/ask.js": "Google actions",
+      "js/lang.js": "English registration from the data",
+      "js/lang-en.js": "English dictionary keyed by the Thai",
+      "js/massing.js": "building massing per area (the CityMETER · Hotel module)",
+      "js/shell/": "citymeter-shell 0.6.6 (same bytes everywhere)",
+      "js/frames.js": "district outlines per province, loaded on demand",
+      "js/navigation.js": "control titles and the pictogram subset",
+      "js/breadcrumb.js": "breadcrumb on the shared shell (dataset tourism)",
+      "js/vendor/": "earcut (venue x-ray)"
+    },
+    "data": "data/tourism.json (columnar rows + dictionaries + meta), data/area-index.json, data/frames/, data/provinces.geojson, data/building-units/ (reused from CityMETER · Hotel)"
+  },
+  "selection": {
+    "filterFields": [
+      "search",
+      "group",
+      "type",
+      "year",
+      "province"
+    ],
+    "queryFields": {
+      "d": "tourism",
+      "at": "{province}[/D/{district}]",
+      "m": "activity | community",
+      "e": "attraction:{id} | activity:{id} | community:{id} | station:{id}",
+      "f.*": "filters",
+      "focus": "a,b,c | all",
+      "view": "areas | mix | types",
+      "v3d": "0",
+      "lang": "en"
+    },
+    "rowScopes": {
+      "scopeRows": "rows of the account after search · group · type · year · province, before any district selection or focus: the comparison base of the Aha, the choropleth, the charts and every rank",
+      "baseRows": "scopeRows narrowed by the selected เขต/อำเภอ",
+      "rows": "baseRows narrowed by the district focus: pins with detail, counters, the table (a building or station panel shows its own rows)"
+    },
+    "panelActions": [
+      "select-area",
+      "select-place",
+      "select-building",
+      "select-station",
+      "select-province",
+      "filter-group",
+      "filter-type",
+      "filter-year",
+      "set-metric",
+      "back",
+      "explore-top",
+      "clear-focus",
+      "open-charts",
+      "open-table",
+      "clear-filter",
+      "leave-area"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Build data/tourism.json from tabs 01–03 and 12",
+      "dependsOn": [],
+      "acceptanceCriteria": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "files": [
+        "scripts/build-data.py",
+        "data/tourism.json",
+        "data/build-report.json"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T02",
+      "title": "Accounts in the model (decode, filters, summaries)",
+      "dependsOn": [
+        "T01"
+      ],
+      "acceptanceCriteria": [
+        "A4"
+      ],
+      "files": [
+        "js/model.js"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T03",
+      "title": "First Aha per account",
+      "dependsOn": [
+        "T02"
+      ],
+      "acceptanceCriteria": [
+        "A5",
+        "A6"
+      ],
+      "files": [
+        "js/area-insight.js",
+        "js/panel.js"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T04",
+      "title": "Map: count ramp, groups as cues, one symbol size, shared points in local slots",
+      "dependsOn": [
+        "T02"
+      ],
+      "acceptanceCriteria": [
+        "A7"
+      ],
+      "files": [
+        "js/map-layers.js",
+        "js/provinces.js",
+        "js/pins.js",
+        "js/cues.js",
+        "js/scales.js"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T05",
+      "title": "Record panel: dates, place, stations, same point, around 1 km",
+      "dependsOn": [
+        "T02"
+      ],
+      "acceptanceCriteria": [
+        "A8",
+        "A9"
+      ],
+      "files": [
+        "js/profile-model.js",
+        "js/panel.js"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T06",
+      "title": "Building camera for attractions and activities; ground for communities",
+      "dependsOn": [
+        "T04"
+      ],
+      "acceptanceCriteria": [
+        "A10"
+      ],
+      "files": [
+        "js/app.js"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T07",
+      "title": "Charts and table per account",
+      "dependsOn": [
+        "T02"
+      ],
+      "acceptanceCriteria": [
+        "A11"
+      ],
+      "files": [
+        "js/charts.js",
+        "js/chart-model.js",
+        "js/app.js"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T08",
+      "title": "English (dictionary + data names)",
+      "dependsOn": [
+        "T03",
+        "T05",
+        "T07"
+      ],
+      "acceptanceCriteria": [
+        "A12"
+      ],
+      "files": [
+        "js/lang.js",
+        "js/lang-en.js",
+        "scripts/build-data.py"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "T09",
+      "title": "citymeter-shell 0.6.6: Tourism in the dataset picker of every demo (family sync)",
+      "dependsOn": [],
+      "acceptanceCriteria": [
+        "A13"
+      ],
+      "files": [
+        "js/shell/datasets.js",
+        "js/shell/manifest.json",
+        "tests/shell.test.js"
+      ],
+      "status": "pull requests open; merge waits for the owner"
+    },
+    {
+      "id": "T10",
+      "title": "Docs, handoff and live verification",
+      "dependsOn": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "acceptanceCriteria": [
+        "A14",
+        "A15"
+      ],
+      "files": [
+        "README.md",
+        "DATA_METHOD.md",
+        "PRODUCT_STATEMENT.md",
+        "AGENTS.md",
+        "handoff/"
+      ],
+      "status": "done"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "A1",
+      "scenario": "rebuild from the export",
+      "expected": "16,849 rows (8,454 · 6,379 · 2,016); five test records listed; ids unique",
+      "verificationType": "unit test (tests/data.test.js)"
+    },
+    {
+      "id": "A2",
+      "scenario": "province totals",
+      "expected": "12_PROVINCES reconciles for all 231 province × account pairs",
+      "verificationType": "build stop + unit test"
+    },
+    {
+      "id": "A3",
+      "scenario": "membership",
+      "expected": "a district is a production district of the row’s own province; point/near/conflict counts equal the report",
+      "verificationType": "unit test"
+    },
+    {
+      "id": "A4",
+      "scenario": "switch the account",
+      "expected": "every figure counts one account; units แห่ง/รายการ/ชุมชน; no figure sums accounts",
+      "verificationType": "unit test + rendered check"
+    },
+    {
+      "id": "A5",
+      "scenario": "open the page",
+      "expected": "25% ของแหล่งท่องเที่ยวกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — 154 จาก 626 แห่ง, rail bars 30% vs 28%, outside: อำเภอเมืองเชียงใหม่ 111",
+      "verificationType": "unit test (tests/views.test.js) + live walk"
+    },
+    {
+      "id": "A6",
+      "scenario": "ties and spread",
+      "expected": "the focus never cuts a tie; equal districts read “spread”",
+      "verificationType": "unit test (tests/insight.test.js)"
+    },
+    {
+      "id": "A7",
+      "scenario": "map colours",
+      "expected": "count LUT, 41 samples by rank, the maximum on sample 40, measured zero with the zero outline",
+      "verificationType": "unit test + LDS parity (124 checks)"
+    },
+    {
+      "id": "A8",
+      "scenario": "open a record",
+      "expected": "dates (activities), place text, nearest operating and construction stations, the same-name line when the source lists it twice",
+      "verificationType": "unit test + rendered check"
+    },
+    {
+      "id": "A9",
+      "scenario": "around 1 km",
+      "expected": "counts of every account within 1 km, nearest three each, never the record itself, nearest first",
+      "verificationType": "unit test"
+    },
+    {
+      "id": "A10",
+      "scenario": "open a community",
+      "expected": "the map fits the ground round its reference point; no building camera, no Street View",
+      "verificationType": "unit test + rendered check"
+    },
+    {
+      "id": "A11",
+      "scenario": "charts and table",
+      "expected": "districts, groups (community types) matrix, types / years / community types; table of the account",
+      "verificationType": "unit test + rendered check"
+    },
+    {
+      "id": "A12",
+      "scenario": "?lang=en on every view",
+      "expected": "no untranslated page text (window.__citymeterI18n.missing empty); names without English stay Thai",
+      "verificationType": "rendered harvest + live walk"
+    },
+    {
+      "id": "A13",
+      "scenario": "dataset picker on every demo",
+      "expected": "Tourism in Location on every page of citymeter.pages.dev, the same list as the hub",
+      "verificationType": "live family check (after the owner merges)"
+    },
+    {
+      "id": "A14",
+      "scenario": "publication hygiene",
+      "expected": "no sheet, private link, credential, phone or e-mail; noindex; map links of venue texts removed",
+      "verificationType": "unit test (tests/release.test.js, tests/data.test.js)"
+    },
+    {
+      "id": "A15",
+      "scenario": "live release",
+      "expected": "every published file on GitHub Pages equals the repository bytes",
+      "verificationType": "npm run verify:live"
+    }
+  ],
+  "developerWorkflow": [
+    "edit the research sheet, export .xlsx",
+    "npm run build:data (see DATA_METHOD.md §10)",
+    "npm test",
+    "npm run check:lds -- --lds <base> --li <profile>",
+    "bump ?v= tag + package.json + design-intent + handoff JSON",
+    "push main",
+    "npm run verify:live",
+    "walk the live site at 1440 and 390 px, light and dark"
+  ],
+  "backlog": [
+    {
+      "id": "B1",
+      "item": "Production’s category mix counts more memberships than records: ask the data team which category the research master should carry (or carry all)"
+    },
+    {
+      "id": "B2",
+      "item": "Read the Demand layer of production (visitors and spending per province) beside supply, without mixing units"
+    },
+    {
+      "id": "B3",
+      "item": "Building units for districts without a hotel (today they draw OpenStreetMap)"
+    },
+    {
+      "id": "B4",
+      "item": "Venue grouping for activities: one venue entity instead of shared points"
+    },
+    {
+      "id": "B5",
+      "item": "Confirm upstream terms (TAT, SAC) for row-level republication"
+    }
+  ]
+}

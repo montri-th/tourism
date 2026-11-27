@@ -1,0 +1,68 @@
+{
+  "artifact": "CityMETER Tourism — 3D-first, district-first map of tourism supply records across Thailand: attractions, activities and tourism communities as CityMETER production lists them (research master read-back), one account at a time, with rail context and what lies around each record",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-11-27",
+  "ldsVersion": "0.9.7",
+  "release": "v0.9.7-owner.1",
+  "revision": "standalone-0.9.7-r1",
+  "colorSetId": "color-srgb-10",
+  "baseDocumentSha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
+  "locationIntelligenceProfile": "read, not applied to a measure: every account is a count of source records (one attraction, one dated activity, one community), so the base count family draws them; li.supply is for capacity and its own text says a POI count is not capacity (location-intelligence-profile-lds-0.9.7-r1, sha256 5d4856041709735d3a04d4a510a88b551df86c211fdcab8a0707e8fe7c9efc3b; baseDocument d3085cbc…96). The li.supply LUT stays in js/scales.js only so the parity script keeps checking it",
+  "layoutReference": "https://landometer.com/v3/citymeter",
+  "fontRoles": {
+    "body": "Bai Jamjuree 400/600",
+    "thaiHeadings": "IBM Plex Sans Thai Looped 700",
+    "latinHeadings": "Arvo 700",
+    "dataAndMetrics": "JetBrains Mono 400; tabular numerals",
+    "navigation": "Material Symbols Rounded approved nav-7 subset; FILL 0 / wght 300 / GRAD 0 / opsz 24",
+    "pictograms": "Material Symbols Rounded pictogram subset of CityMETER · Hotel, byte for byte (3540 B, sha256 0e68b6b0207b…): Tourism adds no glyph; attraction = landscape (U+E564), activity = event (U+E878), community = groups (U+F233) are CSS names for glyphs the subset already carries; owner test exception 2026-10-22; no star glyph"
+  },
+  "colors": {
+    "applied": "assets/theme.css — foundation pairs, semantic states, map roles, dataState (noData, zero), categorical series 1–10 (landometer-series-10-v8 soft fill + ink), count classes, basemap-only tokens",
+    "analytical": "js/scales.js — count for every account (scaleVersion 4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980); exact 41-sample LUT; identical HEX on both themes; all 41 samples by rank among the measured nonzero values (buildRamp; owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”), legend with every sample and value ticks; numbers on low-contrast samples on a plate; a district without a record of the account is a measured zero (sample 0 + zero outline); no no_data state inside a national dataset",
+    "categorical": "js/cues.js — group id → series per account (attractions: culture 2 square, recreation 3 triangle, nature 4 diamond · activities: festival 1 circle, music-sport 2 square, food 3 triangle, fair 4 diamond, commemoration 5 cross, other 9 dash, policy 10 plus · communities: one group, 1 circle); no star; the accounts are never on the map together",
+    "status": "no status pills: every row is a source-listed record (operation, an event still held or a community still receiving visitors not revalidated), said once in DATA_METHOD.md",
+    "parity": "scripts/check-lds-parity.mjs against the LDS base file and the Location Intelligence Profile: 124 checks (handoff/VERIFICATION.md)",
+    "notDistributed": "full LDS library, the Location Intelligence Profile, other analytical families",
+    "context": "stations (CityMETER Transit) as quiet rings: card fill + text-secondary stroke, selected = map.selectedStroke with a dashed 500 m radius; one symbol size for every record (a record carries no size); foundation fill for ordinal bars (groups, types, years, stations)"
+  },
+  "firstAha": "share of the leading province’s records of the account in up to three districts with the most (never cutting a tie, never every district holding records), the share within 500 m of an operating rail station there against the rest of the province (both bases), and the district with the most outside it; computed per selection and per account; the map opens in the 3D city preset with those districts focused automatically and the rest quiet. Attractions (default): 25% of Bangkok’s 626 attractions are in Phra Nakhon, Pathum Wan and Dusit (154); outside Bangkok, Mueang Chiang Mai holds 111",
+  "countingUnit": "account switch: แหล่งท่องเที่ยว (แห่ง, default) · กิจกรรม (รายการ: one dated round of an activity) · ชุมชน (ชุมชน); never added together",
+  "focusAndQuiet": {
+    "implementation": "app.js focus modes (auto/explicit/none) and row scopes; map-layers.js filled/quiet/province feature-state; pins.js cue symbols vs grey context dots; massing.js quiet city tier vs rounded focus tier, see-through front buildings in the building view (setScene eye); venue-xray.js draws the building being looked at over everything else; stations.js quiet station rings and the selected station radius; camera.js presets and the building view (fitBuilding, twoPointBearing); provinces.js frames below zoom 8 without a จังหวัด filter"
+  },
+  "geometryAndMetricContract": "one row per symbol (every row has a point); membership = production district under the point at build time (row.admin: point · near · province · conflict; the province is always the source's); a community's point is a reference point of its area — no building camera, no building join, no Street View; totals only; outlines per province on demand",
+  "accessibility": [
+    "native form labels and disclosure",
+    "visible focus on every control including pins, area labels and chart marks",
+    "keyboard pin tour (arrow keys) at detail zoom, excluding quiet context dots",
+    "roving tablist for the chart views",
+    "reduced motion respected",
+    "table equivalent for every map view",
+    "categorical shape cues beside colour; text labels in every legend and list",
+    "empty, map-failure, frame-failure and load-error paths with actions",
+    "Thai labels for the map’s own controls (MapLibre locale)",
+    "account switch as a radio group (arrow keys), its state announced"
+  ],
+  "validation": {
+    "status": "release verification recorded in handoff/VERIFICATION.md",
+    "renderedHarness": "Playwright + MapLibre 5.6.2 from the npm package (same bytes as unpkg, SRI-checked); OpenFreeMap blocked in the build container (stub TileJSON with empty tiles: no basemap, no OSM buildings there); 1440×900 and 393×740, Thai and English; live walk on GitHub Pages for the real basemap",
+    "scope": "Applied LDS values, fonts and actual rendered interfaces. No blanket LDS, CVD, native-device or market-completeness claim."
+  },
+  "layoutContract": {
+    "headerPx": 48,
+    "readingPanelWidth": "min(max(300px, 28%), 440px)",
+    "map": "full remaining viewport below header",
+    "chartTray": "collapsible bottom overlay",
+    "mobilePortrait": "full map, five toolbar buttons in one row (วิธีใช้ and Product statement at the top of the sheet); one compact dock at the foot of the map — the Aha finding in two lines with its action, over one legend row (account switch | level + zero swatch over the 41-sample ramp); bottom sheet 56% of the screen with a sticky close, opening on the record, building, station or area"
+  },
+  "mapContract": {
+    "basemap": "generated at runtime by js/shell/map-style.js on https://tiles.openfreemap.org/planet with --basemap-* tokens",
+    "choropleth": "count of the account, all 41 samples by rank over the measured nonzero values; beneath the basemap’s first line layer; zoom 8–14.5 (8–12.5 in terrain mode), the selected จังหวัด from zoom 4; EVID-05 measured / measured_zero (sample 0 + 2 px zero outline)",
+    "provinces": "the same count per province frame below zoom 8 without a จังหวัด filter, outlines to zoom 12, ink-chip labels to zoom 9, panel list",
+    "symbols": "focus rows as cue icons of one size per zoom; context rows as grey circles ≤ 6 px; HTML pins from zoom 15.5; the pin label is the name · type or dates; stations of CityMETER Transit as quiet clickable rings",
+    "buildings": "attractions and activities only: the building view (two-point perspective, x-ray) of the drawn building under the point or nearest within 150 m; communities fit the ground round their reference point"
+  },
+  "outboundActions": "js/ask.js — Google Search answered by Google’s AI Overview (record: what is there and whether it is open or held · district/station: what to see and do · overview: news of the province’s tourism), Maps per view, Street View only at a point that is a place (never at a community’s reference point); ‘ที่พักในพื้นที่นี้’ opens the same district in CityMETER · Hotel",
+  "copy": "short natural Thai: แหล่งท่องเที่ยว / กิจกรรม / ชุมชน / แห่ง / รายการ / ประเภท / ประเภทย่อย / ลักษณะชุมชน / ปีที่จัด / สถานี / เขต·อำเภอ / ระยะตรง / รอบ ๆ 1 กม.; units on every number; one provenance line per panel view; English from the Thai (draft), names from the data's own English"
+}

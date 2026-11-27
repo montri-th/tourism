@@ -1,0 +1,242 @@
+{
+ "builtOn": "2026-11-27",
+ "readOn": "2026-11-27",
+ "exportSha256": "c43868f35401bcf9fb4ddbe7aa36c58889e23de298c64060d2321ef71a1411ef",
+ "rows": 16849,
+ "kinds": [
+  {
+   "id": "attraction",
+   "tab": "01_ATTRACTIONS",
+   "th": "แหล่งท่องเที่ยว",
+   "en": "Attractions",
+   "unit": "แห่ง",
+   "sourceRows": 8458,
+   "rows": 8454,
+   "excluded": [
+    "7bea3f1e-fbb0-48ce-b57a-1b3f1ba32a10",
+    "5e6c9441-1c87-4c04-9139-6a4210bc4cca",
+    "c197abc1-b51a-4ac4-baec-0f9ae9119c01",
+    "c760610c-f03d-4f73-9c7f-8c1d9f2b01c3"
+   ]
+  },
+  {
+   "id": "activity",
+   "tab": "02_ACTIVITIES",
+   "th": "กิจกรรม",
+   "en": "Activities",
+   "unit": "รายการ",
+   "sourceRows": 6380,
+   "rows": 6379,
+   "excluded": [
+    "6654356c-f81c-49aa-8179-62eaa683a9ab"
+   ]
+  },
+  {
+   "id": "community",
+   "tab": "03_COMMUNITIES",
+   "th": "ชุมชน",
+   "en": "Communities",
+   "unit": "ชุมชน",
+   "sourceRows": 2016,
+   "rows": 2016,
+   "excluded": []
+  }
+ ],
+ "counts": {
+  "activity.endBeforeStart": 2,
+  "activity.near": 7,
+  "activity.point": 6372,
+  "attraction.conflict": 2,
+  "attraction.near": 4,
+  "attraction.point": 8448,
+  "community.point": 2016,
+  "community.typeMissing": 3,
+  "place.linkRemoved": 15
+ },
+ "excluded": [
+  {
+   "kind": "attraction",
+   "id": "7bea3f1e-fbb0-48ce-b57a-1b3f1ba32a10",
+   "name": "ทดสอบอัพเดทผ่าน API. 17:51",
+   "province": "CMI",
+   "reason": "system test record of the source (its own name says so)"
+  },
+  {
+   "kind": "attraction",
+   "id": "5e6c9441-1c87-4c04-9139-6a4210bc4cca",
+   "name": "ทดสอบเพิ่มแหล่งท่องเที่ยวด้วย API",
+   "province": "CRI",
+   "reason": "system test record of the source (its own name says so)"
+  },
+  {
+   "kind": "attraction",
+   "id": "c197abc1-b51a-4ac4-baec-0f9ae9119c01",
+   "name": "ทดสอบเพิ่มแหล่งท่องเที่ยวด้วย API",
+   "province": "CRI",
+   "reason": "system test record of the source (its own name says so)"
+  },
+  {
+   "kind": "attraction",
+   "id": "c760610c-f03d-4f73-9c7f-8c1d9f2b01c3",
+   "name": "ทดสอบเพิ่มแหล่งท่องเที่ยวด้วย API",
+   "province": "CRI",
+   "reason": "system test record of the source (its own name says so)"
+  },
+  {
+   "kind": "activity",
+   "id": "6654356c-f81c-49aa-8179-62eaa683a9ab",
+   "name": "ทดสอบ TEST ลอยกระทง",
+   "province": "KKN",
+   "reason": "system test record of the source (its own name says so)"
+  }
+ ],
+ "conflicts": [
+  {
+   "kind": "attraction",
+   "id": "d68e76ea-e441-467c-953c-fc12d9ca7937",
+   "name": "ห้วยน้ำรู",
+   "province": "MSN",
+   "pointIn": "CMI",
+   "pointDistrict": "5020"
+  },
+  {
+   "kind": "attraction",
+   "id": "018da61e-5075-4968-94ec-92e2996c63b8",
+   "name": "ตลาดโรงคั่ว (บ้านไร่กาแฟ)",
+   "province": "SRI",
+   "pointIn": "AYA",
+   "pointDistrict": "1409"
+  }
+ ],
+ "near": [
+  {
+   "kind": "attraction",
+   "id": "55308b6c-9a22-438b-b7bd-fcb800250a92",
+   "name": "จุดชมวิวเจดีย์บ้านหัวแหลม",
+   "district": "2209",
+   "m": 5
+  },
+  {
+   "kind": "attraction",
+   "id": "d09b4532-2004-4969-a074-d4de80c2bd3a",
+   "name": "แหลมแท่น",
+   "district": "2001",
+   "m": 0
+  },
+  {
+   "kind": "attraction",
+   "id": "17010a3d-341d-40c3-845c-1e8bee4215ae",
+   "name": "หาดคลองพร้าว-แหลมไชยเชษฐ์",
+   "district": "2307",
+   "m": 2
+  },
+  {
+   "kind": "attraction",
+   "id": "b842b830-ea46-4130-b295-f08944dea1a6",
+   "name": "เกาะราฮัม",
+   "district": "8405",
+   "m": 13
+  },
+  {
+   "kind": "activity",
+   "id": "e20a14c9-6159-4ef5-b095-c47128067dd1",
+   "name": "ดนตรี กวี ศิลป์ 2566",
+   "district": "2001",
+   "m": 3
+  },
+  {
+   "kind": "activity",
+   "id": "5ac13286-2438-4a78-99a6-78309cdaa626",
+   "name": "ถนนคนเดินยามู “ ชิมเล ยามู ” Yamu Seafood Festival 2026",
+   "district": "8303",
+   "m": 3
+  },
+  {
+   "kind": "activity",
+   "id": "c8fa14ec-e7d8-43b2-ad5c-3a63dbff7e81",
+   "name": "เทศกาลดนตรี เหนือสุด on the beach",
+   "district": "2102",
+   "m": 9
+  },
+  {
+   "kind": "activity",
+   "id": "12a51d3b-cff7-443c-abaf-17e0d2b2e21b",
+   "name": "Phla Run",
+   "district": "2102",
+   "m": 9
+  },
+  {
+   "kind": "activity",
+   "id": "c04a3bb0-0f6f-4a4b-b0cf-413827d124d5",
+   "name": "งานสตรีทฟู๊ดริมชายหาดพยูน",
+   "district": "2102",
+   "m": 9
+  },
+  {
+   "kind": "activity",
+   "id": "dabee71d-1187-4db0-8f9f-9e98f1137a1d",
+   "name": "งานพาลูกวิ่งดะ Obstacle On the Beach 2023 Little Shark Warrior ฉลามจิ๋วบุกสมรภูมิชายหาด",
+   "district": "2102",
+   "m": 9
+  },
+  {
+   "kind": "activity",
+   "id": "ef6561e1-64b0-473d-98e6-7827aa11713e",
+   "name": "งาน Banchang Bikeweek 2023 #1",
+   "district": "2102",
+   "m": 9
+  }
+ ],
+ "reconciliation": {
+  "tab": "12_PROVINCES",
+  "provinceKindPairs": 231,
+  "differ": []
+ },
+ "checks": {
+  "sameNameSamePoint": {
+   "groups": {
+    "attraction": 55,
+    "activity": 26,
+    "community": 71
+   },
+   "extraRows": {
+    "attraction": 74,
+    "activity": 27,
+    "community": 78
+   }
+  },
+  "rowsOnSharedPoints": {
+   "attraction": 318,
+   "activity": 3499,
+   "community": 1254
+  },
+  "activityEndBeforeStart": 2
+ },
+ "activityYears": {
+  "2022": 41,
+  "2023": 1596,
+  "2024": 1879,
+  "2025": 1904,
+  "2026": 958,
+  "2027": 1
+ },
+ "stations": {
+  "operating": 195,
+  "construction": 106
+ },
+ "rail": {
+  "attraction": 559,
+  "activity": 293,
+  "community": 68
+ },
+ "districtsHolding": {
+  "attraction": 808,
+  "activity": 523,
+  "community": 507
+ },
+ "output": {
+  "file": "data/tourism.json",
+  "bytes": 4033597,
+  "sha256": "109b2bf28b101ea126d3f8e9e8dd5c834c66daf02e0744ed8ddd8bb6db618173"
+ }
+}

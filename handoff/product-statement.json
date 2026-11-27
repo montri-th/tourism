@@ -1,0 +1,122 @@
+{
+  "$schema": "./handoff.schema.json",
+  "schemaVersion": "1.5.0",
+  "productId": "citymeter-tourism",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-11-27",
+  "documentType": "product-statement",
+  "dataset_id": "research.TH.tourism_supply",
+  "productionDatasetCode": "tourism",
+  "language": "th",
+  "liveUrl": "https://montri-th.github.io/tourism/",
+  "markdown": "../PRODUCT_STATEMENT.md",
+  "positioning": {
+    "one_line_highlight": "แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร — ระดับเขต/อำเภอ ทั้งประเทศ พร้อมที่มาของทุกตัวเลข",
+    "unique_advantage": "สามชุดของ CityMETER production ในแผนที่เดียว อ่านทีละหน่วย พร้อมรอบ ๆ 1 กม. ข้ามชุด และที่อยู่เดียวกับ production และครอบครัวเดโม",
+    "unique_vs_competitors": "ยอดต่อเขต/อำเภอและข้อค้นพบที่คำนวณจากข้อมูลจริง แทนรายการรายแห่งหรือยอดรายจังหวัด"
+  },
+  "users": {
+    "primary_users": [
+      "สำนักงานการท่องเที่ยวและกีฬาจังหวัด ททท. สำนักงานภาค และ อปท.",
+      "ผู้พัฒนาโครงการโรงแรม ค้าปลีก และอาหาร",
+      "ผู้จัดงานและสถานที่จัดงาน",
+      "เครือข่ายท่องเที่ยวโดยชุมชน"
+    ],
+    "functional_needs": [
+      "เห็นว่ากระจุกอยู่ตรงไหนระดับเขต/อำเภอ",
+      "เห็นสิ่งที่อยู่รอบจุดจากทุกชุด",
+      "เทียบพื้นที่และจังหวัด",
+      "รู้ที่มาของทุกตัวเลข"
+    ],
+    "emotional_needs": [
+      "มั่นใจว่าตัวเลขตรวจได้",
+      "ไม่ต้องรวมข้อมูลเอง"
+    ],
+    "trigger_voice_in_head": "ในจังหวัดเรา แหล่งท่องเที่ยวกับงานกระจุกอยู่ตรงไหน และชุมชนอยู่ใกล้แค่ไหน",
+    "value_proposition": "ตอบ “ตรงไหน + รอบ ๆ มีอะไร” ในหนึ่งหน้าจอ พร้อมที่มา สองภาษา บนมือถือและเดสก์ท็อป"
+  },
+  "problem": {
+    "statement": "ข้อมูลแหล่งท่องเที่ยว งาน และชุมชนกระจายตามรายการรายแห่งหรือยอดรายจังหวัด ต้องรวมเองจึงจะเห็นระดับพื้นที่และความสัมพันธ์รอบจุด",
+    "urgency": "Hypothesis: แผนส่งเสริมการท่องเที่ยวและการเลือกทำเลต้องใช้คำตอบระดับพื้นที่",
+    "severity": "Hypothesis: ปานกลาง — ทำได้ด้วยมือแต่ช้าและตรวจยาก"
+  },
+  "competitor_landscape": {
+    "present_competitors": [
+      {
+        "name": "CityMETER production ชั้น Supply",
+        "how_users_use_it": "ดูยอดรายจังหวัดและสัดส่วนประเภท",
+        "strength": "ข้อมูลชุดเดียวกันในระบบจริง",
+        "gap": "ระดับจังหวัด ยังไม่เห็นเขต/อำเภอ จุด และรอบ ๆ ในหน้าเดียว"
+      },
+      {
+        "name": "เว็บ ททท. และ Thailand Tourism Directory",
+        "how_users_use_it": "ค้นรายแห่ง",
+        "strength": "รายละเอียดต่อแห่ง",
+        "gap": "ไม่สรุปเป็นยอดต่อพื้นที่"
+      },
+      {
+        "name": "Google Maps",
+        "how_users_use_it": "ค้นสถานที่รอบตัว",
+        "strength": "ตำแหน่งและรีวิว",
+        "gap": "ไม่มียอดต่อพื้นที่และที่มาของรายการ"
+      },
+      {
+        "name": "แอปและเว็บท่องเที่ยวโดยชุมชน",
+        "how_users_use_it": "หาชุมชนและโปรแกรม",
+        "strength": "ข้อมูลชุมชนเชิงลึก",
+        "gap": "ไม่วางคู่กับแหล่งท่องเที่ยวและงานในแผนที่เดียว"
+      }
+    ],
+    "aspirational_competitors": [
+      "CityMETER Hotel (สัญญาเดโมเดียวกัน)",
+      "CityMETER Transit"
+    ],
+    "expected_quality_bar": "ข้อค้นพบพร้อมตัวตั้ง ตัวหาร และที่มาในหน้าแรก · สองภาษา · มือถือ 393 px · ทางอ่านแบบไม่ใช่แผนที่ทุกมุมมอง"
+  },
+  "winning_strategy": [
+    "ข้อค้นพบแรกที่คำนวณจากข้อมูลจริงทุกครั้ง",
+    "รอบ ๆ 1 กม. ข้ามสามชุด",
+    "ที่อยู่เดียวกับ production และครอบครัวเดโม (Hotel, Transit)",
+    "ไม่รวมหน่วยต่างกัน และไม่อ้างเกินข้อมูล"
+  ],
+  "firstFinding": "25% ของแหล่งท่องเที่ยวกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · ปทุมวัน · ดุสิต, 154 จาก 626 แห่ง; ใกล้รถไฟฟ้า 30% (46/154) vs 28% (131/472); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 111 แห่ง",
+  "data_transparency": {
+    "sources": "CityMETER production Attraction, Activity and Community Supply via the research master (tabs 01–03, read 2026-11-27)",
+    "method": "DATA_METHOD.md",
+    "provenance": "one line per panel view"
+  },
+  "known_limitations": [
+    "Records are source records of CityMETER production, read back in full; whether a place is open, an event still held or a community still receives visitors is not checked here.",
+    "The three accounts are different units (a place, a dated activity, a community) and are never added together.",
+    "Several rows can share one point: activities held at one venue, communities placed at one reference point of their area.",
+    "District membership comes from the point and the display outlines; the province is the source's.",
+    "Distances are straight lines between reference points: not routes, travel times or catchments.",
+    "Production’s category mix counts more category memberships than records; the research master carries one category per record.",
+    "Rights to republish rows are recorded as review_required in the research master."
+  ],
+  "claimBoundary": [
+    "no visitor numbers",
+    "no popularity, rating or revenue",
+    "no opening status or “still held”",
+    "no community receiving visitors",
+    "no travel time or catchment",
+    "a district without records is not proof that no attraction exists"
+  ],
+  "hypotheses_to_validate": [
+    {
+      "hypothesis": "หน่วยงานท่องเที่ยวจังหวัดตอบ “ตรงไหน + รอบ ๆ มีอะไร” ได้เร็วกว่าวิธีเดิม",
+      "test": "ผู้ใช้ 5 คนจาก 3 จังหวัดทำงานเดียวกันด้วยเดโมและวิธีเดิม",
+      "criterion": "4 ใน 5 คนตอบถูกและเร็วกว่าอย่างน้อยครึ่งหนึ่ง"
+    },
+    {
+      "hypothesis": "“รอบ ๆ 1 กม.” ข้ามชุดช่วยตัดสินใจเรื่องเส้นทางหรือทำเล",
+      "test": "สัมภาษณ์หลังใช้งานจริงกับผู้ใช้ 2 กลุ่ม",
+      "criterion": "อย่างน้อย 3 คนยกตัวอย่างการตัดสินใจที่ใช้ส่วนนี้"
+    },
+    {
+      "hypothesis": "ผู้ใช้เข้าใจว่า “รายการ” ของกิจกรรมคือรอบที่จัด",
+      "test": "ถามความหมายหลังอ่านข้อค้นพบกิจกรรม",
+      "criterion": "4 ใน 5 คนตอบถูกโดยไม่ต้องเปิดวิธีนับ"
+    }
+  ]
+}

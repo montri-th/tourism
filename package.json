@@ -1,0 +1,23 @@
+{
+  "name": "citymeter-tourism",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CityMETER · Tourism — district-first 3D map of tourism supply records across Thailand: attractions, activities and tourism communities as CityMETER production lists them, read one account at a time, with rail context and what lies around each record",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build:base": "python3 -I scripts/fetch-base.py --help",
+    "build:boundaries": "python3 -I scripts/build-boundaries.py --help",
+    "build:receipts": "python3 -I scripts/build-receipts.py --help",
+    "build:data": "python3 -I scripts/build-data.py --help",
+    "check:lds": "node scripts/check-lds-parity.mjs",
+    "handoff:manifest": "node scripts/build-handoff.mjs",
+    "handoff:bundle": "node scripts/build-handoff.mjs --zip dist/CityMETER-Tourism-Developer-Handoff.zip",
+    "verify:live": "node scripts/verify-live.mjs",
+    "build:units": "python3 -I scripts/build-building-units.py --help"
+  }
+}

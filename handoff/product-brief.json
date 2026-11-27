@@ -1,0 +1,490 @@
+{
+  "$schema": "./handoff.schema.json",
+  "schemaVersion": "1.5.0",
+  "productId": "citymeter-tourism",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-11-27",
+  "documentType": "product-brief",
+  "datasetReadOn": "2026-11-27",
+  "language": "th (en draft from the Thai)",
+  "productName": "CityMETER Tourism",
+  "repository": "https://github.com/montri-th/tourism",
+  "liveUrl": "https://montri-th.github.io/tourism/",
+  "productStatement": "../PRODUCT_STATEMENT.md",
+  "job": "แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร — แล้วเจาะลงถึงสถานี จุด และสิ่งที่อยู่รอบจุด",
+  "audiences": [
+    "สำนักงานการท่องเที่ยวและกีฬาจังหวัด ททท. สำนักงานภาค และ อปท.",
+    "ผู้พัฒนาโครงการโรงแรม ค้าปลีก และอาหาร",
+    "ผู้จัดงานและสถานที่จัดงาน",
+    "เครือข่ายท่องเที่ยวโดยชุมชน"
+  ],
+  "journey": [
+    "first Aha (3D city scene, attractions)",
+    "switch the account (แหล่งท่องเที่ยว | กิจกรรม | ชุมชน)",
+    "district → groups, types / years / community types, stations, records",
+    "station → records within 500 m",
+    "record → building view (attraction, activity) or ground (community), facts, around 1 km, same point",
+    "Google next question",
+    "charts / table",
+    "CityMETER Hotel (places to stay in the district)",
+    "CityMETER production"
+  ],
+  "changesSince": {
+    "0.1.0": "first release (owner 2026-11-27): the CityMETER Hotel 0.7.5 contract on the three tourism supply accounts; citymeter-shell 0.6.6 (Tourism in the dataset picker)"
+  },
+  "rowScopes": {
+    "scopeRows": "rows of the account after search · group · type · year · province, before any district selection or focus: the comparison base of the Aha, the choropleth, the charts and every rank",
+    "baseRows": "scopeRows narrowed by the selected เขต/อำเภอ",
+    "rows": "baseRows narrowed by the district focus: pins with detail, counters, the table (a building or station panel shows its own rows)"
+  },
+  "firstAha": {
+    "scope": "scopeRows",
+    "measure": "count of the account (attraction default | activity | community)",
+    "ranking": "เขต/อำเภอ by count (then name) inside the home province = the province holding the most records of the account; up to three and never every district holding records (N ≤ 3 → top N − 1); never cut through a tie; none left → spread",
+    "headlineTemplate": "{share}% ของ{แหล่งท่องเที่ยว|กิจกรรม|ชุมชน}{home} อยู่ใน {n} {เขต|อำเภอ}นี้ (one district: อยู่ใน{เขต|อำเภอ}{name})",
+    "numerator": "records of the focused districts (membership at build time)",
+    "denominator": "records of the home province in the selection (rows with a district and rows kept in the province only)",
+    "personality": "rail: two bars — share within 500 m (straight line) of an operating CityMETER Transit station among the focus records vs the rest of the province; both bases in each bar’s title and accessible text; hidden when neither side has any",
+    "secondaryFinding": "the district with the most records of the account outside the home province, and whether it holds more than every district of it",
+    "action": "ดูทุกพื้นที่ · เปรียบเทียบพื้นที่ (charts) · the account switch",
+    "model": "js/area-insight.js#summarizeAreaInsight",
+    "filter": "js/model.js#filterRows (kind, search, group, type, year, province)",
+    "defaultSnapshot": {
+      "attraction": "25% ของแหล่งท่องเที่ยวกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · ปทุมวัน · ดุสิต, 154 จาก 626 แห่ง; ใกล้รถไฟฟ้า 30% (46/154) vs 28% (131/472); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 111 แห่ง",
+      "activity": "88% ของกิจกรรมเชียงใหม่ อยู่ใน 3 อำเภอนี้ — เมืองเชียงใหม่ · แม่ริม · สันกำแพง, 716 จาก 812 รายการ; อันดับ 1 นอกเชียงใหม่: อำเภอเมืองนครราชสีมา 199 รายการ",
+      "community": "26% ของชุมชนเชียงใหม่ อยู่ใน 3 อำเภอนี้ — เมืองเชียงใหม่ · อมก๋อย · เชียงดาว, 67 จาก 259 ชุมชน; อันดับ 1 นอกเชียงใหม่: อำเภอรามัน ยะลา 55 ชุมชน (มากกว่าทุกอำเภอของเชียงใหม่)"
+    },
+    "fallbacks": {
+      "empty": "ไม่พบ…ตามตัวกรองนี้ + clear filters",
+      "spread": "every district of the home province holds the same count",
+      "unplaced": "records kept in the province only, counted apart"
+    }
+  },
+  "countingUnitContract": {
+    "default": "attractions (แห่ง)",
+    "alternatives": [
+      "activities (รายการ: one dated round)",
+      "communities (ชุมชน)"
+    ],
+    "words": {
+      "attraction": "แห่ง",
+      "activity": "รายการ",
+      "community": "ชุมชน"
+    },
+    "rule": "one row = one row of 01_ATTRACTIONS, 02_ACTIVITIES or 03_COMMUNITIES (a record as CityMETER production lists it; operation, an event still held or a community still receiving visitors not revalidated); the five records named as system tests are out of every figure; the three accounts are never added together",
+    "switch": "kind switch in the panel and radio group in the legend, URL ?m=activity | ?m=community"
+  },
+  "metricContract": {
+    "areas": "records of the account per เขต/อำเภอ (LDS count)",
+    "provinces": "records of the account per province frame (same family)",
+    "eligibility": "none — counts; ties are never cut (firstAha.ranking)",
+    "combined": "Σ focus ÷ the home province’s whole count in the selection (a share, numerator and denominator shown)",
+    "notDrawn": "no per-area or per-person ratio: a count of records is not a density, a capacity or a demand measure",
+    "ramp": "all 41 samples of the count LUT by rank among the measured nonzero values being read (js/scales.js#buildRamp; owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”); map, legend, labels, rank bars and the district chart read one ramp; the matrix has its own ramp over its cells"
+  },
+  "coverageContract": {
+    "covered": "every เขต/อำเภอ of the 77 provinces is in the national scope of each account",
+    "states": {
+      "measured": "ramp sample by rank",
+      "measured_zero": "sample 0 + zero outline — no record of the account is placed there under the filters",
+      "out_of_scope": "not drawn"
+    },
+    "unplaced": "records whose point lies in another province keep the source province and no district (2 attractions), counted apart, never shown as 0"
+  },
+  "categoricalCueContract": {
+    "registry": "landometer-series-10-v8",
+    "bindBy": "group id (js/cues.js#GROUP_SERIES)",
+    "groups": {
+      "nature": {
+        "series": 4,
+        "kind": "attraction",
+        "th": "ธรรมชาติ",
+        "source": "แหล่งท่องเที่ยวทางธรรมชาติ"
+      },
+      "culture": {
+        "series": 2,
+        "kind": "attraction",
+        "th": "ประวัติศาสตร์และวัฒนธรรม",
+        "source": "แหล่งท่องเที่ยวทางประวัติศาสตร์ และวัฒนธรรม"
+      },
+      "recreation": {
+        "series": 3,
+        "kind": "attraction",
+        "th": "นันทนาการและความสนใจพิเศษ",
+        "source": "แหล่งท่องเที่ยวสำหรับกิจกรรมพิเศษ นันทนาการ และความสนใจพิเศษ"
+      },
+      "festival": {
+        "series": 1,
+        "kind": "activity",
+        "th": "เทศกาล ประเพณี และศิลปวัฒนธรรม",
+        "source": "เทศกาล งานประเพณี ความเชื่อ ศาสนา และศิลปวัฒนธรรม"
+      },
+      "music-sport": {
+        "series": 2,
+        "kind": "activity",
+        "th": "ดนตรี กีฬา และนันทนาการ",
+        "source": "งานดนตรี กีฬา นันทนาการและการอนุรักษ์"
+      },
+      "food": {
+        "series": 3,
+        "kind": "activity",
+        "th": "เทศกาลอาหาร",
+        "source": "เทศกาลอาหาร"
+      },
+      "fair": {
+        "series": 4,
+        "kind": "activity",
+        "th": "ผลผลิตเกษตรและหัตถกรรม",
+        "source": "งานแสดงผลผลิตทางการเกษตรและศิลปหัตถกรรม"
+      },
+      "commemoration": {
+        "series": 5,
+        "kind": "activity",
+        "th": "เฉลิมพระเกียรติและรำลึก",
+        "source": "งานเฉลิมพระเกียรติสดุดีวีรชนและเหตุการณ์สำคัญ"
+      },
+      "policy": {
+        "series": 10,
+        "kind": "activity",
+        "th": "ตามนโยบายรัฐ",
+        "source": "กิจกรรมตามนโยบายรัฐบาลและกิจกรรมภายนอก"
+      },
+      "other-activity": {
+        "series": 9,
+        "kind": "activity",
+        "th": "อื่น ๆ",
+        "source": "อื่น ๆ"
+      },
+      "community": {
+        "series": 1,
+        "kind": "community",
+        "th": "ชุมชน",
+        "source": ""
+      }
+    },
+    "noStar": true,
+    "sizeCue": "none: every record is one symbol of one size per zoom (js/model.js#pinRadius); quiet context ≤ 6 px radius",
+    "accounts": "the three accounts are never on the map together, so a series can serve a group of each"
+  },
+  "framesContract": {
+    "index": "data/area-index.json — 928 districts and 77 provinces, no geometry (codes, names, production areaSqm, label, bbox)",
+    "frames": "data/frames/{CODE}.json — district outlines per province (77 files)",
+    "loading": "the selection’s provinces at once; the provinces under the map at district zoom (≤ 6 per move); never all 77 up front; versioned with the release tag",
+    "failure": "reported and retried on the next request; panels, charts and table never depend on outlines"
+  },
+  "mapFocusContract": {
+    "principle": "detail only for the focused part — the selected district, the station, the record, the automatic or explicit focus; everything else visible but quiet",
+    "states": {
+      "auto": "default top districts; released when none of them is on screen",
+      "explicit": "focus=a,b,c",
+      "none": "focus=all"
+    },
+    "choropleth": "count of the account, 41-sample ramp by rank, under the basemap’s first line layer; zoom 8–14.5; the selected จังหวัด from zoom 4; measured_zero = sample 0 + 2 px zero outline"
+  },
+  "contextContract": {
+    "rail": "CityMETER Transit release transit-data-2026-10-31-r1: nearest operating station ≤ 2 km and nearest station under construction ≤ 2 km per record, straight line, build time; “ใกล้รถไฟฟ้า” = ≤ 500 m of an operating station",
+    "around": "page time: the records of every account within 1 km of a record, straight line, count + nearest three per account (js/profile-model.js#nearbyOf); records on the same point listed apart (≤ 8)",
+    "hotel": "every district links the same district in CityMETER · Hotel (?at={province}/D/{district}); no hotel data is read"
+  },
+  "contextActionsContract": {
+    "module": "js/ask.js",
+    "rule": "Google Search (answered by Google’s AI Overview) with the question of the view, Google Maps, Street View only at a point that is a place (attraction, activity, building, station) — never at a community’s reference point; public names and points only, no internal id leaves the page"
+  },
+  "buildingJoinContract": {
+    "buildings": "focus-tier footprints: OpenStreetMap (pieces of one outline cut by tile edges, building:parts, podium + tower grouped) or, inside a CityMETER unit, CityMETER Building V4 (whole buildings, keys cm:)",
+    "points": "attraction and activity points of the scope (communities never: a reference point is not a building)",
+    "rule": "display-time point-in-footprint (js/shell/building-join.js#joinBuildings)",
+    "click": "one record → the record; several → the building panel “…ในอาคารนี้” (“สูงราว”, the outline source in the title and the provenance line)",
+    "neverChanges": "any count or district membership",
+    "nearest": "a record whose point falls in no outline is framed on the nearest drawn building within 150 m — never joined or counted (label “อาคารใกล้หมุด”)"
+  },
+  "interactionContract": {
+    "mapClicks": "focus pin → the building being looked at (x-ray: frame again) → focus building → station → province view district / province frame (below zoom 8) → district",
+    "reframe": "every way into a building view frames it again",
+    "quietDots": "never focusable or clickable",
+    "keyboard": "roving tabindex over HTML pins from zoom 15.5; roving tablist for chart views; arrow keys on the measure switch; visible focus everywhere"
+  },
+  "basemapContract": {
+    "generator": "js/shell/map-style.js (no hosted style URL)",
+    "tiles": "https://tiles.openfreemap.org/planet (OpenMapTiles schema)",
+    "palette": "--basemap-* tokens of assets/theme.css; data colours never set there",
+    "water": "light: --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) and the shore line water-shore --basemap-shore #B2C7D6 (1.26:1 from the water), drawn above the district fill and beneath footprints and roads; rivers --basemap-water-line; dark: LDS surface.blueTint #18333E with shore #1F3F4C (owner 2026-11-02 “… ดูเหมือนน้ำมากกว่านี้ … แต่ยัง clean and quiet”)"
+  },
+  "massingContract": {
+    "cityTier": "basemap building extrusions, quiet, faded with distance from the focus; OpenFreeMap features replaced by CityMETER buildings are hidden (one hashed match) and their buildings outside the focus come back in a context layer drawn the same way",
+    "focusTier": "rounded footprints from z14 tiles in the focus regions (≤ 16 tiles nearest the camera; from zoom 12 in 3D when complete, else 13): OpenStreetMap, or CityMETER Building V4 tiles (≤ 40 requests, per อปท. or แขวง) inside CityMETER units",
+    "hostTier": "unused (no host geometry in this product)",
+    "rounding": "roundingRadiusM(zoom) 3–12 m",
+    "enclosure": "encloseOffsetM keeps the rounded shape around the original outline",
+    "buildingSource": "per unit from data/building-units/ (scripts/build-building-units.py): CityMETER Building V4 when its count ≥ 1.15 × the OSM count of the unit (owner 2026-11-01), else OSM; OSM buildings mapped in parts record inside CityMETER units; a missing CityMETER tile leaves its part on OSM",
+    "terrain": "fill-extrusions stand on the terrain at their centroid (MapLibre); the building camera fits on the anchor's ground plane and the landed centre's ground; the x-ray solid is lifted the same way"
+  },
+  "cameraContract": {
+    "presets": {
+      "plan": "pitch 0 (3D off)",
+      "city": "pitch 56 · bearing 28 · fov 36.87 (overview)",
+      "model": "pitch 60 · fov 14 (district, community (reference point))",
+      "eye": "pitch 75 · fov 24 (the building view: venue, building, attraction or activity)"
+    },
+    "fitting": "fitPitched (overview, district): flat fit, then zoom out until every outline vertex is inside the padded viewport, then in while it still fits; pitch ≤ 90 − fov/2 − 3",
+    "buildingView": {
+      "owner": "2026-10-29 19:47 “อาคารที่เลือก หรือ on focus ให้แสดงด้วยมุมมอง 2-point perspective เสมอ zoom to fit viewport เสมอด้วย”",
+      "module": "js/shell/camera.js#fitBuilding, twoPointBearing, wallAzimuth, occlusionScore, screenBounds (from CityMETER · Shopping centers); js/app.js#frameFocus",
+      "target": "js/app.js#focusTarget — the open building; for a record with a checked research site (0.3.6, data.siteGroups) every drawn building of the site, framed together (js/shell/building-join.js#buildingsAtPoints); the building the open venue’s registry point falls in; the building the open record’s point falls in, else (0.3.2, owner 2026-11-02 “เวลาคลิกที่ poi record แล้วต้องแสดง 2-point perspective ของ 3d building mass ทุกกรณีสิ”) the drawn building nearest the record’s point: js/shell/building-join.js#nearestBuilding — distance from the point to the outline on a local plane, within 300 m (HOTEL_REACH_M), the largest piece within 10 m of the nearest; when nothing is drawn within 300 m the focus tier is loaded once more for 800 m round the point (HOTEL_REACH_FAR_M); legend “อาคารใกล้หมุด”, framed with the point (one zoom step wider, maxZoom 20); a camera choice only, never a join, a count or a located-in claim",
+      "bearing": "dominant wall azimuth + 45°, on the diagonal where the drawn focus buildings (massing.obstaclesNear, 400 m) hide least of it, then the one nearest the current bearing",
+      "fit": "eye preset; shift lens (0.3.2, js/shell/camera.js#lensPadding): padding moves the principal point up to the free box’s centre, never below the canvas centre (pitch + fov/2 < 90 keeps the horizon out), so the camera looks straight at the building at pitch 75 on a phone’s strip above the sheet as on a desktop; fit points = the pieces as the focus tier draws them at building zoom (massing.fitPointsOf → js/massing.js#footprintFitPoints: the offset and fillets of zoom 18, ground and roof), never the shape drawn at the starting zoom (up to 3.6 m wider on every side); every one inside the free box (js/app.js#visibleBox: below the toolbar, above the Aha card, legend, chart tray, table or open phone sheet, left of the zoom control), one side filling 94% of it; maxZoom 21 when the building is known (js/shell/camera.js#BUILDING_MAX_ZOOM — records stand in shophouses and small buildings; the Shopping centers limit 19.5 left a 40 m building at half the box) / 18 while unknown, minZoom 14",
+      "unknown": "a 90 m box round the point (12 m tall) framed the same way while the buildings load, and where nothing is drawn within 800 m; the camera turns to the building when it arrives, at most three times, never after a user camera move",
+      "plan": "3D off: the same footprint fitted flat (fitPitched plan, maxZoom 21 known / 18 unknown)",
+      "click": "selectPlace (pin, label, list row, search) and selectBuilding switch the map to 3D (js/app.js#ensure3d) before framing; a link keeps view3d=0 when it asks for it",
+      "terrain": "on terrain each fit point carries the ground it is drawn on (4th value: roof at the piece centroid’s ground, base at the lowest ground under its outline, the pin at its own ground); fitBuilding damps its landed rounds (half steps) and js/shell/maplibre-guard.js#guardElevationFreeze lands the centre on the ground after every programmatic ease (MapLibre 5.6.2 leaves map._elevationFreeze on); refitted when the ground changes by ≥ 3 m, a new building arrives or the free box changes once the camera is still (js/app.js#watchFreeBox: legend, trays, phone sheet), at most 3 times, never after a user camera move",
+      "lift": "0.3.2: MapLibre 5.6.2 lifts a camera that would stand inside the terrain (Map#_elevateCameraIfInsideTerrain: lower pitch, other zoom) on every jump; fitBuilding computes with it off (withoutLift) and asks MapLibre’s own check about the camera it found — the alternates (the other corners, opposite first: js/app.js#frameFocus) when that camera would be lifted, else the pitch MapLibre allows; the target carries its pitch and the centre’s elevation (an instant jump checks from the right height)"
+    }
+  },
+  "tileCoverGuard": {
+    "module": "js/shell/maplibre-guard.js#guardRetainedTiles(map, version) → boolean; padOverscaledChildren(idealTileIDs, zoom, maxzoom)",
+    "bug": "MapLibre GL JS 5.6.2 SourceCache._updateRetainedTiles checks the four children of a missing ideal tile whenever the cover zoom + 1 ≤ the source maxzoom; a pitched cover can already hold an ideal tile at the maxzoom, whose children() is ONE overscaled child; when that child is retained, children[1] is undefined and the frame throws “Cannot read properties of undefined (reading 'key')”",
+    "seen": "live 2026-10-29 (Claude desktop browser, real OpenFreeMap tiles): openmaptiles (vector, maxzoom 14), cover zoom 13, camera 13.79–13.95, pitch 75, while the building camera flew between branches; reproduced in the build container by stepping the pitched camera out from 19.5 to 13.6 over a building (7–8 errors on 0.2.0, 0 with the guard)",
+    "fix": "pad the child list of exactly those ideal tiles to four copies of the overscaled child, so the check reads as MapLibre's own overzoom branch; installed on the shared SourceCache prototype at every style load; only for version 5.6.2",
+    "test": "tests/maplibre-guard.test.js",
+    "elevationFreeze": "js/shell/maplibre-guard.js#guardElevationFreeze(map, version), 0.3.2: MapLibre 5.6.2 easeTo/flyTo on terrain without freezeElevation leave map._elevationFreeze on (only a gesture or _finalizeElevation clears it), so the render loop stops clamping the centre to the ground and the framed building drifts (seen 2026-11-02: camera 80.97 m vs ground 62.41 m at Sri Panwa); the guard wraps map._afterEase: when the ease ended (not superseded) and no terrain gesture is running, it clears the freeze and sets the centre elevation to the ground; only for version 5.6.2 (tests/maplibre-guard.test.js)"
+  },
+  "venueXrayContract": {
+    "owner": "2026-10-29 19:47 “เช็คอย่าให้ 3d building mass ตึกอื่นบังอาคารที่กำลังดูอยู่”",
+    "module": "js/shell/venue-xray.js#installVenueXray(map, {beforeId, toMercator, colors}) → {update(features, {colors}), setEnabled, hitTest(point), dispose, count, enabled, failed} (from CityMETER · Shopping centers / Luxury Brands)",
+    "layer": "venue-xray (custom, renderingMode 3d) before place-quarter (js/shell/map-style.js#VENUE_XRAY_BEFORE): drawn over every building and over road names",
+    "input": "the features of the building being looked at (massing.featuresOf(target.refs)) with display_height_m / display_base_m; on terrain the roof is lifted by the ground at the piece centroid (as MapLibre lifts fill-extrusions) and the walls go down to the lowest ground under the outline (0.3.2; a fixed 10 m showed through the slope)",
+    "depth": "scissored depth clear inside the building’s screen box, then its own depth test",
+    "seeThrough": "massing.setScene('eye', rings): the focus buildings standing in front of it turn see-through (SCENE.eye)",
+    "labels": "district label chips never sit on the building (refreshLabelView avoid box); since 0.3.2 neither do the records’ name labels (js/labels.js#installPlaceLabels avoid → buildingScreenBox)",
+    "visibility": "3D only, zoom ≥ 13 (XRAY_MIN_ZOOM); empty outside the building view",
+    "colours": "map.activeLayer faces, map.selectedStroke edges — map roles, not data colours",
+    "failSafe": "a GL error disables it (failed = true); the massing highlight keeps drawing",
+    "geojsonMaxzoom": "every GeoJSON source uses maxzoom 24 (js/map-layers.js#GEOJSON_MAXZOOM, the most geojson-vt allows), two levels above BUILDING_MAX_ZOOM: MapLibre 5.6.2 throws in SourceCache._updateRetainedTiles when the near tiles of a pitched cover reach a GeoJSON source maxzoom before they have data (seen in CityMETER · Shopping centers 2026-10-25); under the eye preset the near tiles sit up to about half a level above the camera (tests/release.test.js)"
+  },
+  "breadcrumbContract": {
+    "levels": [
+      "ประเทศไทย",
+      "จังหวัด",
+      "เขต/อำเภอ"
+    ],
+    "productionPath": "/v3/citymeter/{code}/D/{district}?d=tourism",
+    "demoQuery": "?at=BKK/D/1001",
+    "provinceCodes": "production route codes (base info lv0 abbrEn)",
+    "datasetCode": "tourism (production page https://landometer.com/v3/citymeter?d=tourism opens the Tourism dataset, Demand layer first; the Supply layer holds Attraction, Activity and Community; checked 2026-11-27)"
+  },
+  "provinceContract": {
+    "frames": "data/provinces.geojson",
+    "fill": "the account’s count below zoom 8 without a province filter",
+    "labels": "ink chips to zoom 9",
+    "unknown": "none in this export"
+  },
+  "pictogramContract": {
+    "file": "assets/icons/material-pictogram-300.woff2",
+    "sha256": "0e68b6b0207bf62a5c592dba7dfb5149dceb951e5548c931289192cb1244f52b",
+    "glyphs": [
+      "area",
+      "province",
+      "segment",
+      "maps",
+      "building",
+      "rail",
+      "distance",
+      "date",
+      "rank",
+      "dataset",
+      "construction",
+      "ai",
+      "streetview",
+      "sea",
+      "elevation",
+      "relief",
+      "forest"
+    ],
+    "aliases": {
+      "attraction": "U+E564 (landscape, the elevation glyph)",
+      "activity": "U+E878 (event, the date glyph)",
+      "community": "U+F233 (groups, the meeting glyph)"
+    },
+    "rule": "decorative (aria-hidden); the text carries the meaning; no star; the subset is CityMETER · Hotel’s, byte for byte"
+  },
+  "panel": {
+    "modes": [
+      "overview",
+      "area",
+      "station",
+      "building",
+      "place"
+    ],
+    "actions": [
+      "select-area",
+      "select-place",
+      "select-building",
+      "select-station",
+      "select-province",
+      "filter-group",
+      "filter-type",
+      "filter-year",
+      "set-metric",
+      "back",
+      "explore-top",
+      "clear-focus",
+      "open-charts",
+      "open-table",
+      "clear-filter",
+      "leave-area"
+    ],
+    "models": {
+      "overview": "js/profile-model.js#buildOverview",
+      "area": "buildAreaProfile",
+      "station": "buildStationProfile",
+      "building": "buildBuildingProfile",
+      "place": "buildPlaceDetail (+ nearbyOf)"
+    },
+    "provenance": "exactly one line per view: dataset · source (CityMETER production · Attraction/Activity/Community Supply; + CityMETER Transit when shown) · date (the read of the research master) · boundary, and “วิธีนับ”",
+    "phoneSheet": "56dvh bottom sheet (0.3.5; was 64dvh), sticky close; in the record, building, station and area modes the dataset heading is visually hidden (kept for screen readers) and the search form is off — the filter chips stay"
+  },
+  "data": {
+    "file": "data/tourism.json",
+    "rows": 16849,
+    "kinds": {
+      "attraction": {
+        "tab": "01_ATTRACTIONS",
+        "sourceRows": 8458,
+        "rows": 8454,
+        "excluded": 4
+      },
+      "activity": {
+        "tab": "02_ACTIVITIES",
+        "sourceRows": 6380,
+        "rows": 6379,
+        "excluded": 1
+      },
+      "community": {
+        "tab": "03_COMMUNITIES",
+        "sourceRows": 2016,
+        "rows": 2016,
+        "excluded": 0
+      }
+    },
+    "counts": {
+      "activity.endBeforeStart": 2,
+      "activity.near": 7,
+      "activity.point": 6372,
+      "attraction.conflict": 2,
+      "attraction.near": 4,
+      "attraction.point": 8448,
+      "community.point": 2016,
+      "community.typeMissing": 3,
+      "place.linkRemoved": 15
+    },
+    "registryId": "research.TH.tourism_supply",
+    "exportSha256": "c43868f35401bcf9fb4ddbe7aa36c58889e23de298c64060d2321ef71a1411ef",
+    "readOn": "2026-11-27",
+    "builtOn": "2026-11-27",
+    "reconciliation": {
+      "tab": "12_PROVINCES",
+      "provinceKindPairs": 231,
+      "differ": []
+    },
+    "stations": 301,
+    "groups": 11,
+    "types": 53,
+    "communityTypes": 6,
+    "method": "DATA_METHOD.md",
+    "build": "scripts/build-data.py"
+  },
+  "visualSystem": {
+    "lds": "Landometer-Design-System-v0.9.7.md (standalone-0.9.7-r1, v0.9.7-owner.1, color-srgb-10, sha256 d3085cbc…96)",
+    "locationIntelligence": "Location-Intelligence-Profile-for-LDS-v0.9.7.md (location-intelligence-profile-lds-0.9.7-r1, sha256 5d485604…3c): read, no measure applied (a count of records is not a capacity); li.supply parity kept",
+    "parity": "scripts/check-lds-parity.mjs — 124 checks",
+    "themes": "light and dark; analytical HEX identical on both",
+    "fonts": "Bai Jamjuree · IBM Plex Sans Thai Looped · Arvo · JetBrains Mono (assets/lds/build-kit)"
+  },
+  "invariants": [
+    {
+      "id": "T1",
+      "rule": "the three accounts are never added together; every figure counts records of one account"
+    },
+    {
+      "id": "T2",
+      "rule": "an activity row is one dated round as the source gives it; never “events still held” or attendance"
+    },
+    {
+      "id": "T3",
+      "rule": "membership is the district under the point at build time (row.admin); the province is always the source’s; never re-assigned on screen"
+    },
+    {
+      "id": "T4",
+      "rule": "a community’s point is a reference point: no building camera, no building join, no Street View"
+    },
+    {
+      "id": "T5",
+      "rule": "missing is never 0: a district without a record of the account is a measured zero of a national dataset; records outside a district are counted apart"
+    },
+    {
+      "id": "T6",
+      "rule": "distances are straight lines; never routes, travel times or catchments"
+    },
+    {
+      "id": "T7",
+      "rule": "no visitor, popularity, rating, revenue, opening or “still held” claim anywhere on screen"
+    },
+    {
+      "id": "T8",
+      "rule": "one provenance line per panel view: dataset · source · date · boundary + วิธีนับ"
+    },
+    {
+      "id": "T9",
+      "rule": "colour scales use all 41 LDS samples; the same HEX on both themes; no star"
+    },
+    {
+      "id": "T10",
+      "rule": "names come from the data (English only where the source gives it); the source’s venue texts are shown as written, without links"
+    },
+    {
+      "id": "T11",
+      "rule": "the five system test records stay out of every figure and stay listed in meta.excluded"
+    },
+    {
+      "id": "T12",
+      "rule": "secondary items (credits, counters, badges) never cover the content"
+    }
+  ],
+  "chartContracts": [
+    {
+      "viewKey": "areas",
+      "title": "เขต/อำเภอ",
+      "question": "เขต/อำเภอไหนมีรายการของชุดนี้มากที่สุด",
+      "encoding": "bars in the map’s ramp colour, top 20 of every ranked district",
+      "metric": "count of the account",
+      "scope": "scopeRows"
+    },
+    {
+      "viewKey": "mix",
+      "title": "ประเภท",
+      "question": "เขตที่มีมากเป็นประเภทใด",
+      "encoding": "matrix of the top 12 districts × the account’s groups (communities: × community types), equal cells, 41-sample ramp over the cells",
+      "metric": "count per cell",
+      "scope": "scopeRows"
+    },
+    {
+      "viewKey": "types",
+      "title": "ประเภทย่อย · ปีที่จัด · ลักษณะชุมชน",
+      "question": "ประเภทย่อยของแหล่งท่องเที่ยว · ปีที่เริ่มจัดของกิจกรรม · ลักษณะของชุมชน",
+      "encoding": "bars in one neutral fill; years in time order; a community can count in several types",
+      "metric": "count",
+      "scope": "scopeRows"
+    }
+  ],
+  "delivery": {
+    "site": "GitHub Pages from main /root",
+    "handoff": "dist/CityMETER-Tourism-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
+    "liveCheck": "npm run verify:live",
+    "cacheTag": "?v=20261127-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
+  },
+  "namesContract": {
+    "th": "the source’s Thai name",
+    "en": "the source’s English name where given (attraction_name_en, activity_name_en); otherwise the Thai name stays",
+    "places": "the source’s venue and area texts, as written, without links"
+  }
+}
