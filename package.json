@@ -1,6 +1,6 @@
 {
   "name": "citymeter-tourism",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "CityMETER · Tourism — district-first 3D map of tourism supply records across Thailand: attractions, activities and tourism communities as CityMETER production lists them, read one account at a time, with rail context and what lies around each record",
