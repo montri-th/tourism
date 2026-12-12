@@ -65,6 +65,14 @@ CROSSING = {'repo': 'montri-th/commercialdistrict', 'commit': 'be4c6f2eb217cb6eb
             'files': {'scripts/crossing/banks.py': 'c2beb193ab01c3a5c035090adbbdf6db067a70aeb71fa81fdbc5f5e6a2169f54',
                       'scripts/crossing/rivers.py': '728cc07a17226829bc235eac0314128e6f3c7bcde8406aac092f68ace0d6d0ba'}}
 RADII = (1000, 3000, 5000)
+# The rule in the words of a point (Commercial District's RULE speaks of a neighbourhood's edge).
+RULE = {
+    'th': 'ฝั่งเดียวกับจุดวัดระยะตรงจากจุด อีกฝั่งแม่น้ำวัดระยะผ่านทางข้ามที่ใกล้ที่สุด (จุด → ทางข้าม → ที่หมาย แต่ละช่วงเป็นเส้นตรง) '
+          'ทางข้ามคือสะพานและอุโมงค์ถนนทุกระดับ สะพานคนเดิน และรถไฟฟ้า ไม่นับเรือข้ามฟาก ไม่ใช่เวลาเดินทาง',
+    'en': 'on the record’s bank the straight line from its point; across a barrier river the distance through the nearest '
+          'crossing (point → crossing → place, each leg a straight line); crossings are road bridges and tunnels of every class, '
+          'footbridges and metro lines, ferries not counted; not walking or driving time',
+}
 CAL_R = 3000
 CAL_YEARS = (2023, 2024, 2025)
 MEASURES = ('dest', 'act', 'com', 'rooms', 'hotels', 'guests', 'rail')
@@ -424,7 +432,7 @@ def main():
     readon = T['meta'].get('readOn')
     common = {
         'release': RELEASE, 'radii': list(RADII), 'measures': list(MEASURES),
-        'rule': cache_meta['rule'] if cache_meta else {'th': 'ระยะตรง (ฉบับร่าง ไม่เผยแพร่)', 'en': 'straight line (draft, not published)'},
+        'rule': RULE if cache_meta else {'th': 'ระยะตรง (ฉบับร่าง ไม่เผยแพร่)', 'en': 'straight line (draft, not published)'},
         'crossing': ({'kinds': cache_meta['kinds'], 'osm': cache_meta['osm'], 'cacheSha256': cache_meta['cacheSha256'],
                       'counts': cache_meta['counts'], 'scripts': CROSSING} if cache_meta else None),
     }
