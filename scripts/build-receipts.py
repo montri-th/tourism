@@ -4,7 +4,7 @@
   base      — base info lv0 (the country list) and lv1 per province (codes, Thai names, areaSqm), fetched by
               scripts/fetch-base.py and read by scripts/build-boundaries.py and scripts/build-data.py (the
               district gazetteer);
-  geometry  — full-resolution geometry responses, when a build reads any (`--geom`; CityMETER Tourism reads none:
+  geometry  — full-resolution geometry responses, when a build reads any (`--geom`; CityMETER Tourist Destination reads none:
               its districts come from the source's own district or the display outlines, so the list is empty).
 
 Each receipt is the .meta.json the fetch wrote next to the response: url, HTTP status, bytes, sha256 of the

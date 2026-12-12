@@ -50,9 +50,9 @@ test('one product version across package.json, design intent and the handoff JSO
   for (const f of ['handoff/product-brief.json', 'handoff/implementation-plan.json', 'handoff/product-statement.json']) {
     const doc = readJSON(f);
     assert.equal(doc.schemaVersion, '1.5.0', f);
-    assert.equal(doc.productId, 'citymeter-tourism', f);
+    assert.equal(doc.productId, 'citymeter-touristdestination', f);
   }
-  assert.equal(readJSON('handoff/handoff.schema.json').properties.productId.const, 'citymeter-tourism');
+  assert.equal(readJSON('handoff/handoff.schema.json').properties.productId.const, 'citymeter-touristdestination');
 });
 
 test('publication hygiene: no private document links, credentials, research sheet or LDS library in the tree', () => {

@@ -37,11 +37,43 @@ const count = (one, many) => (el, t) => t.plural(el.previousElementSibling?.text
 
 export default {
   exact: {
+    // 0.2.0 Tourist Destination: readiness, «รอบแหล่งนี้», quadrant and calendar (js/context.js)
+    'ความพร้อมรับนักท่องเที่ยว': 'Readiness for visitors',
+    'ห้องพัก': 'Rooms',
+    'ผู้เข้าพักต่อปี (ประมาณ)': 'Guests a year (estimate)',
+    'ผู้เยี่ยมเยือน ปี 2567': 'Visitors, 2024',
+    'ผู้เข้าพัก ปี 2567': 'Guests, 2024',
+    'อัตราเข้าพัก ปี 2567': 'Occupancy, 2024',
+    'ไม่มีตัวเลขห้อง': 'no room figures',
+    'แหล่งท่องเที่ยวเทียบห้องพัก': 'Attractions against rooms',
+    'แหล่งมาก ห้องพักมาก': 'Many attractions, many rooms',
+    'แหล่งมาก ห้องพักน้อย': 'Many attractions, few rooms',
+    'แหล่งน้อย ห้องพักมาก': 'Few attractions, many rooms',
+    'แหล่งน้อย ห้องพักน้อย': 'Few attractions, few rooms',
+    'ห้องพัก ↑': 'Rooms ↑',
+    'แหล่งท่องเที่ยว →': 'Attractions →',
+    'กิจกรรมตลอดปี': 'Activities through the year',
+    'รายการต่อเดือน': 'Activities per month',
+    'กิจกรรมต่อเดือน แยกปี (รายการ)': 'Activities per month by year',
+    'ปี': 'Year',
+    'ไม่มีกิจกรรมในข้อมูล': 'No activities in the data',
+    'ไม่มีกิจกรรมในข้อมูลของพื้นที่นี้': 'No activities in the data of this area',
+    'กำลังอ่านสิ่งที่อยู่รอบ ๆ': 'Reading what is around…',
+    'รอบแหล่งนี้': 'Around this attraction',
+    'รอบที่จัดกิจกรรมนี้': 'Around this activity’s venue',
+    'รอบชุมชนนี้': 'Around this community',
+    'รัศมี': 'Radius',
+    'ระยะตรง · ข้ามแม่น้ำนับผ่านสะพานหรืออุโมงค์ ไม่นับเรือข้ามฟาก': 'Straight line · across a river through a bridge or tunnel, ferries not counted',
+    'ข้ามแม่น้ำนับผ่านสะพานหรืออุโมงค์ ไม่นับเรือข้ามฟาก': 'across a river through a bridge or tunnel, ferries not counted',
+    'เทียบทั้งประเทศ': 'against the whole country',
+    'สัดส่วนทั้งประเทศ': 'The whole country’s share',
+    'กระทรวงการท่องเที่ยวและกีฬา ตาราง 17.1 ปี 2567': 'Ministry of Tourism and Sports, Table 17.1, 2024',
+    'ทั้งประเทศ': 'The whole country',
     // Page and header
-    'แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร': 'Where do tourist attractions cluster, and which activities and communities are around them?',
+    'แหล่งท่องเที่ยวอยู่ตรงไหน และรอบ ๆ พร้อมรับนักท่องเที่ยวแค่ไหน': 'Where are the tourist destinations, and how ready are their surroundings for visitors?',
     'แผนที่ 3 มิติของแหล่งท่องเที่ยว กิจกรรม และชุมชนทั่วประเทศ รายเขต/อำเภอ จากชุดข้อมูลท่องเที่ยวของ CityMETER': 'a 3D map of attractions, activities and communities nationwide by district, from the CityMETER tourism dataset',
     'แผนที่ 3 มิติของแหล่งท่องเที่ยวทั่วประเทศ ระดับเขต/อำเภอ': 'a 3D map of attractions nationwide, by district',
-    'เว็บ Tourism': 'Tourism site',
+    'เว็บ Tourist Destination': 'Tourist Destination site',
     'กำลังโหลดข้อมูล': 'Loading the data',
     'กำลังอ่านข้อมูลแหล่งท่องเที่ยวและขอบเขตเขต/อำเภอ': 'Reading the tourism data and district boundaries',
     'หน้านี้ต้องใช้ JavaScript เพื่ออ่านข้อมูลและแสดงแผนที่ กรุณาเปิด JavaScript แล้วลองใหม่ หรือเปิดลิงก์เว็บสาธารณะด้านบน': 'This page needs JavaScript to read the data and show the map. Turn JavaScript on and try again, or open the public site link above.',
@@ -199,6 +231,7 @@ export default {
     'กรองตามจังหวัด': 'Filter by province',
     // Help dialog
     'เมือง 3 มิติ โฟกัสเขต/อำเภอที่มีแหล่งท่องเที่ยวมากที่สุด': 'A 3D city focused on the districts with the most attractions',
+    'กดพื้นที่ สถานี หรือหมุด เพื่อดูความพร้อมของพื้นที่และสิ่งที่อยู่รอบแหล่งท่องเที่ยว': 'select an area, station or pin to see how ready an area is and what is around a destination',
     'กดพื้นที่ สถานี หรือหมุด เพื่อดูลึกถึงจุดและสิ่งที่อยู่รอบ ๆ': 'select an area, station or pin to look down to the point and what is around it',
     'ข้อค้นพบ': 'Findings',
     'ของในจังหวัดอยู่ในเขต/อำเภออันดับต้น (ไม่เกิน 3) กี่เปอร์เซ็นต์': "What share of the province's records is in its top districts (up to 3)",
@@ -215,6 +248,12 @@ export default {
     'จุดสีเทา = นอกโฟกัส': 'grey dot = outside the focus',
     'ชุมชนใช้จุดอ้างอิงของพื้นที่ตามต้นทาง': "a community's point is the source's reference point of its area",
     'รอบ ๆ': 'Around',
+    'เขต/อำเภอและจังหวัด: ห้องพัก ผู้เข้าพัก รถไฟฟ้า กิจกรรม และชุมชน พร้อมระดับเทียบทุกพื้นที่': 'districts and provinces: rooms, guests, rail, activities and communities, each with its level among all areas',
+    'เดือนที่กิจกรรมคึกและเงียบ': 'the busy and quiet months of activities',
+    'รอบแหล่งนี้': 'Around this attraction',
+    'เปิดแหล่งท่องเที่ยวแล้วเห็นสิ่งที่อยู่ใน 1, 3 และ 5 กม. พร้อมระดับเทียบทุกแหล่ง': 'open an attraction to see what is within 1, 3 and 5 km, each with its level among all attractions',
+    'ข้ามแม่น้ำนับผ่านสะพานหรืออุโมงค์': 'across a river, counted through a bridge or tunnel',
+    'แผนที่ 3 มิติของแหล่งท่องเที่ยวทั่วประเทศ กับห้องพัก รถไฟฟ้า กิจกรรมตลอดปี และชุมชนรอบแต่ละแหล่ง รายเขต/อำเภอ': 'a 3D map of tourist destinations nationwide with the rooms, rail, activities through the year and communities around each, by district',
     'เปิดรายการแล้วเห็นแหล่งท่องเที่ยว กิจกรรม และชุมชนในระยะตรง 1 กม.': 'open a record to see the attractions, activities and communities within 1 km in a straight line',
     'รายการที่ใช้จุดเดียวกัน': 'records at the same point',
     'ภูมิประเทศ': 'Terrain',
@@ -323,6 +362,15 @@ export default {
     'ประเทศไทย': 'Thailand',
   },
   contexts: [
+    // 0.2.0: the unit after a tile's number (js/context.js tile): "111 attractions", "39,355 rooms", "6,184,622 people".
+    ['.ctx-unit', {
+      'แห่ง': (el, t) => t.plural(el.previousElementSibling?.textContent, 'attraction', 'attractions'),
+      'รายการ': (el, t) => t.plural(el.previousElementSibling?.textContent, 'activity', 'activities'),
+      'ชุมชน': (el, t) => t.plural(el.previousElementSibling?.textContent, 'community', 'communities'),
+      'ห้อง': (el, t) => t.plural(el.previousElementSibling?.textContent, 'room', 'rooms'),
+      'คน': (el, t) => t.plural(el.previousElementSibling?.textContent, 'person', 'people'),
+      'สถานี': (el, t) => t.plural(el.previousElementSibling?.textContent, 'station', 'stations'),
+    }],
     // A unit after a bold number (js/panel.js valueText, nw(…)): "1 attraction", "12,345 activities".
     ['.nowrap', {'แห่ง': (el, t) => t.plural(el.querySelector('strong')?.textContent, 'attraction', 'attractions'),
       'รายการ': (el, t) => t.plural(el.querySelector('strong')?.textContent, 'activity', 'activities'),
@@ -349,6 +397,34 @@ export default {
     }],
   ],
   patterns: [
+    // 0.2.0 Tourist Destination (js/context.js)
+    [/^ระดับ ([\d,]+)$/, 'level $1'],
+    [/^ระดับเทียบ ([\d,]+) (เขต\/อำเภอ|จังหวัด|แหล่งท่องเที่ยว|กิจกรรม|ชุมชน)$/, (m) => `level among ${m[1]} ${{'เขต/อำเภอ': 'districts', 'จังหวัด': 'provinces', 'แหล่งท่องเที่ยว': 'attractions', 'กิจกรรม': 'activities', 'ชุมชน': 'communities'}[m[2]]}`],
+    [/^([\d,]+) (เขต\/อำเภอ|จังหวัด) · ระดับ$/, (m) => `${m[1]} ${m[2] === 'จังหวัด' ? 'provinces' : 'districts'} · levels`],
+    [/^ที่พัก ([\d,]+) แห่ง$/, (m, t) => `${m[1]} ${t.plural(m[1], 'place', 'places')} to stay`],
+    [/^ประเภท เทียบทั้งประเทศ \((แห่ง|รายการ)\)$/, (m) => `Group against the whole country (${m[1] === 'แห่ง' ? 'attractions' : 'activities'})`],
+    [/^ทั้งประเทศ ([<\d,]+%)$/, 'Whole country $1'],
+    [/^([\d.,]+) เท่าของทั้งประเทศ$/, '$1 × the whole country’s share'],
+    [/^(.+?) ?อยู่กลุ่ม “(แหล่ง(?:มาก|น้อย) ห้องพัก(?:มาก|น้อย))” \(([\d,]+) จาก ([\d,]+) (เขต\/อำเภอ|จังหวัด|แห่ง)\)$/, (m, t) => {
+      const who = m[1] === 'แหล่งนี้' ? 'This attraction' : m[1] === 'ทั้งประเทศ' ? 'The whole country' : t.known(m[1]) || t.part(m[1]);
+      const q = t.part(m[2]);
+      return who && q ? `${who} is in “${q}” (${m[3]} of ${m[4]} ${{'เขต/อำเภอ': 'districts', 'จังหวัด': 'provinces', 'แห่ง': 'attractions'}[m[5]]})` : null;
+    }],
+    [/^(แหล่ง(?:มาก|น้อย) ห้องพัก(?:มาก|น้อย)) · ([\d,]+) (เขต\/อำเภอ|จังหวัด|แห่ง)$/, (m, t) => `${t.part(m[1])} · ${m[2]} ${{'เขต/อำเภอ': 'districts', 'จังหวัด': 'provinces', 'แห่ง': 'attractions'}[m[3]]}`],
+    [/^ห้องพักใน ([\d,]+) กม\. ↑$/, 'Rooms within $1 km ↑'],
+    [/^แหล่งอื่นใน ([\d,]+) กม\. →$/, 'Other attractions within $1 km →'],
+    [/^ใน ([\d,]+) กม\. · ทุกแหล่ง$/, 'within $1 km · every attraction'],
+    [/^กิจกรรมรอบ ([\d,]+) กม\. ตามเดือน$/, 'Activities within $1 km by month'],
+    [/^พ\.ศ\. (\d{4})–(\d{4})$/, (m) => `${ce(m[1])}–${ce(m[2])}`],
+    [/^รายการ · พ\.ศ\. (\d{4})–(\d{4})( · ทั้งประเทศ)?$/, (m) => `activities · ${ce(m[1])}–${ce(m[2])}${m[3] ? ' · the whole country' : ''}`],
+    [/^คึกสุด (.+)$/, (m, t) => `Busiest ${t.date(m[1])}`],
+    [/^เงียบสุด (.+)$/, (m, t) => `Quietest ${t.date(m[1])}`],
+    [/^(.+): นับอีกฝั่ง ([\d,]+) จุดผ่านสะพานหรืออุโมงค์(?: ไม่นับ ([\d,]+) จุดที่ต้องอ้อมเกิน ([\d,]+) กม\.)?$/, (m, t) => {
+      const rivers = m[1].split(' และ ').map(x => t.known(x) || x).join(' and ');
+      return `${rivers}: ${m[2]} ${t.plural(m[2], 'place', 'places')} across counted through a bridge or tunnel${m[3] ? `; ${m[3]} not counted, the way round is over ${m[4]} km` : ''}`;
+    }],
+    [/^CityMETER Hotel (.+)$/, (m, t) => `CityMETER Hotel ${t.date(m[1])}`],
+    [/^ทางข้ามแม่น้ำ OSM (.+)$/, (m, t) => `River crossings: OSM ${t.date(m[1])}`],
     // Titles: "[page] · CityMETER" — the page part
     [re(`${S} (.+)`), (m, t) => { const p = t.known(m[2]); return p ? `${Subject(m[1])} in ${p}` : null; }],
     [/^อาคาร (.+)$/, (m, t) => { const p = t.known(m[1]); return p ? `Building in ${p}` : null; }],

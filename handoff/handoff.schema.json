@@ -24,7 +24,7 @@
       ]
     },
     "productId": {
-      "const": "citymeter-tourism"
+      "const": "citymeter-touristdestination"
     },
     "productVersion": {
       "type": "string",

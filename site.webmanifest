@@ -1,6 +1,6 @@
 {
-  "name": "Tourism · CityMETER",
-  "short_name": "Tourism",
+  "name": "Tourist Destination · CityMETER",
+  "short_name": "Destination",
   "description": "แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร — แผนที่ระดับเขต/อำเภอของแหล่งท่องเที่ยว กิจกรรม และชุมชนทั่วประเทศ",
   "lang": "th",
   "start_url": "./",

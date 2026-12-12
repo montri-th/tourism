@@ -22,6 +22,7 @@ import {productionLink, provinceByCode, hasPoint, stationLink, hotelAreaLink, su
 import {areaWord} from './areas.js';
 import {cueMarkup} from './cues.js';
 import {actionBar} from './ask.js';
+import {aroundShell} from './context.js';
 
 const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -117,26 +118,47 @@ const SOURCE_TAB = Object.freeze({attraction: 'Attraction Supply', activity: 'Ac
  * `data-prov`, its word for screen readers), then the method link. Rail and terrain sources join the source part when
  * the view shows them.
  */
-export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false} = {}) {
+export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, context = ''} = {}) {
   const meta = ctx.meta || {};
   const unit = ctx.unit || METRICS.attraction;
+  const c = ctx.contextInputs || null;
   const sources = [`CityMETER production · ${SOURCE_TAB[unit.id] || 'Tourism'}`,
-    rail ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
+    rail || (context && c) ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
+    context && c ? `CityMETER Hotel ${thaiDate(c.hotel?.checkedOn || '')}`.trim() : '',
+    context && c ? 'กระทรวงการท่องเที่ยวและกีฬา ตาราง 17.1 ปี 2567' : '',
+    context === 'place' && c?.osmDate ? `ทางข้ามแม่น้ำ OSM ${thaiDate(c.osmDate)}` : '',
     terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : ''].filter(Boolean);
-  return `<p class="hint panel-foot provenance"><span class="prov-part" data-prov="dataset">${pic('dataset')}<span class="sr-only">ชุดข้อมูล </span>CityMETER Tourism</span> <span class="prov-part" data-prov="source"><span class="sr-only">แหล่ง</span>จาก ${esc(sources.join(' · '))}</span><span class="prov-part" data-prov="date">${pic('date')}<span class="sr-only">อ่านข้อมูล </span>${esc(thaiDate(meta.readOn || meta.checkedOn || ''))}</span><span class="prov-part" data-prov="boundary">${pic('area')}<span class="sr-only">ขอบเขต </span>${esc(boundary)}</span><span class="prov-part prov-method"><a href="${METHOD_URL}" target="_blank" rel="noopener">วิธีนับ</a></span></p>`;
+  return `<p class="hint panel-foot provenance"><span class="prov-part" data-prov="dataset">${pic('dataset')}<span class="sr-only">ชุดข้อมูล </span>CityMETER Tourist Destination</span> <span class="prov-part" data-prov="source"><span class="sr-only">แหล่ง</span>จาก ${esc(sources.join(' · '))}</span><span class="prov-part" data-prov="date">${pic('date')}<span class="sr-only">อ่านข้อมูล </span>${esc(thaiDate(meta.readOn || meta.checkedOn || ''))}</span><span class="prov-part" data-prov="boundary">${pic('area')}<span class="sr-only">ขอบเขต </span>${esc(boundary)}</span><span class="prov-part prov-method"><a href="${METHOD_URL}" target="_blank" rel="noopener">วิธีนับ</a></span></p>`;
 }
 
 /* ---------- shared fragments ---------- */
 
 /** Bars per group of the account in the group's series colour + shape cue; value = records. */
-function groupBars(byGroup, unit) {
+function groupBars(byGroup, unit, national = null) {
   const list = byGroup.filter(g => g.count > 0).sort((a, b) => b.count - a.count || a.index - b.index);
   if (!list.length) return `<p class="hint">ไม่มี${esc(unit.subject)}</p>`;
+  if (national) return shareBars(list, unit, national);
   const max = Math.max(1, ...list.map(g => g.count));
   return `<ul class="mix-list" aria-label="ประเภท (${esc(unit.one)})">${list.map(g => `
     <li><button type="button" class="mix-row" data-action="filter-group" data-value="${esc(g.id)}" title="ดูเฉพาะ${esc(g.th)}${g.source && g.source !== g.th ? ` · ต้นทาง: ${esc(g.source)}` : ''}"><span class="mix-label">${cueMarkup(g.series)}${esc(g.th)}</span>
       <span class="mix-track" aria-hidden="true"><span class="mix-fill category-${g.series}" style="width:${Math.max(3, Math.round((g.count / max) * 100))}%"></span></span>
       <span class="mix-value data-number">${num(g.count)}</span></button></li>`).join('')}</ul>`;
+}
+
+/**
+ * The groups of an area as shares of its records, each with the whole country's share as a tick (0.2.0): the bar is
+ * the area's share, the tick the country's, the value the area's records and share. A group at least 1.5 times the
+ * country's share (and 3 records or more) says so.
+ */
+function shareBars(list, unit, national) {
+  const total = list.reduce((s, g) => s + g.count, 0);
+  return `<ul class="mix-list share-list" aria-label="ประเภท เทียบทั้งประเทศ (${esc(unit.one)})">${list.map(g => {
+    const share = g.count / total, nat = national[g.id] || 0;
+    const lift = nat > 0 && g.count >= 3 && share >= nat * 1.5 ? `<span class="share-lift">${(share / nat).toLocaleString('th-TH', {maximumFractionDigits: 1})} เท่าของทั้งประเทศ</span>` : '';
+    return `<li><button type="button" class="mix-row" data-action="filter-group" data-value="${esc(g.id)}" title="ดูเฉพาะ${esc(g.th)}"><span class="mix-label">${cueMarkup(g.series)}${esc(g.th)}</span>
+      <span class="mix-track share-track" aria-hidden="true"><span class="mix-fill category-${g.series}" style="width:${Math.max(2, Math.round(share * 100))}%"></span><span class="share-tick" style="left:${Math.round(nat * 100)}%"></span></span>
+      <span class="mix-value data-number">${pct(g.count, total)}<small>${num(g.count)}</small></span></button>${lift}<span class="sr-only">ทั้งประเทศ ${pct(Math.round(nat * 1000), 1000)}</span></li>`;
+  }).join('')}</ul><p class="hint share-key"><span class="share-tick-key" aria-hidden="true"></span>สัดส่วนทั้งประเทศ</p>`;
 }
 
 /** Attraction or community types, most records first; each filters the map. */
@@ -310,9 +332,10 @@ export function renderOverview({insight, summary, overview, focusMode = 'auto', 
     ${unknown}</section>` : '';
   const rw = province ? areaWord(province) : 'เขต/อำเภอ';
   const ranking = areaRanking(overview.ranking, classOf, unit, {title: `${rw}ที่มี${unit.subject}มากที่สุด`, note: `${num(overview.ranking.filter(a => a.value > 0).length)} ${rw}`, showProvince: !province});
-  const mix = overview.count && unit.id !== 'community' ? `<section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภท')}<span class="hint">${esc(unit.one)}</span></div>${groupBars(overview.mix.byGroup, unit)}</section>` : '';
+  const mix = overview.count && unit.id !== 'community' ? `<section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภท')}<span class="hint">${esc(province ? 'เทียบทั้งประเทศ' : unit.one)}</span></div>${groupBars(overview.mix.byGroup, unit, province ? ctx.national : null)}</section>` : '';
   const rail = stationRanking(stations, unit);
-  return `${kindSwitch(unit.id)}${aha}${metrics}${provinceList}${ranking}${mix}${detailSection(overview, unit)}${rail}${actionBar({kind: 'overview', province: province ? provinceName(province) : '', metric: unit.id})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within)})}`;
+  const context = ctx.areaContext || '';
+  return `${kindSwitch(unit.id)}${aha}${metrics}${context}${provinceList}${ranking}${mix}${detailSection(overview, unit)}${rail}${actionBar({kind: 'overview', province: province ? provinceName(province) : '', metric: unit.id})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within), context: context ? 'area' : ''})}`;
 }
 
 /* ---------- Empty selections (EVID-05) ---------- */
@@ -353,14 +376,15 @@ export function renderArea(p, classOf, ctx = {}) {
     </section>
 `;
   const boundary = `${place} ${prov}`;
-  if (!p.count) return `${head}${provenance(ctx, boundary)}`;
-  const mix = unit.id !== 'community' ? `<section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภท')}<span class="hint">${esc(unit.one)}</span></div>${groupBars(p.byGroup, unit)}</section>` : '';
-  return `${head}    ${mix}
+  const context = ctx.areaContext || '';
+  if (!p.count) return `${head}${context}${provenance(ctx, boundary, {context: context ? 'area' : ''})}`;
+  const mix = unit.id !== 'community' ? `<section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภท')}<span class="hint">เทียบทั้งประเทศ</span></div>${groupBars(p.byGroup, unit, ctx.national)}</section>` : '';
+  return `${head}${context}    ${mix}
     ${detailSection(p, unit)}
     ${stationRanking(p.stations, unit, {title: `สถานีใกล้${unit.subject}`})}
     <section class="panel-section"><div class="section-heading">${heading(KIND_PIC[unit.id], unit.label)}<span class="hint">${unit.id === 'activity' ? 'ล่าสุดก่อน' : 'ตามประเภท'}</span></div>${placeList(p.rows.slice(0, listLimit))}
       ${p.count > listLimit ? moreButton(p.count, unit) : ''}</section>
-    ${provenance(ctx, boundary, {rail: Boolean(p.rail?.within)})}`;
+    ${provenance(ctx, boundary, {rail: Boolean(p.rail?.within), context: context ? 'area' : ''})}`;
 }
 
 /* ---------- Station (CityMETER · Transit) ---------- */
@@ -487,12 +511,13 @@ export function renderPlace(d, ctx = {}) {
         <p class="links">${d.area ? link(productionLink({province: r.province, area: r.area}), 'ดูพื้นที่นี้ใน CityMETER') : link(productionLink({province: r.province}), 'ดูจังหวัดนี้ใน CityMETER')}</p>
       </details>
     </section>
+    ${hasPoint(r) && ctx.around !== false ? ctx.aroundHTML || aroundShell(r) : ''}
     ${samePointSection(d.nearby, r)}
     ${nearbySection(d.nearby, r)}
     ${hasPoint(r) && r.kind !== 'community' ? `<section class="panel-section terrain-section"><div class="section-heading">${heading('elevation', 'ภูมิประเทศ')}</div>
       <div class="fact-chips terrain-chips" data-terrain-for="${esc(r.id)}"><span class="hint">กำลังอ่านภูมิประเทศ</span></div></section>` : ''}
     <p class="detail-actions">${d.area ? link(hotelAreaLink({province: r.province, area: r.area}), `ที่พักใน${w.area}${d.area.name}`, 'btn quiet source-link') : ''}</p>
-    ${provenance({...ctx, unit}, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), terrain: hasPoint(r) && r.kind !== 'community'})}`;
+    ${provenance({...ctx, unit}, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), terrain: hasPoint(r) && r.kind !== 'community', context: hasPoint(r) && ctx.around !== false ? 'place' : ''})}`;
 }
 
 /** Terrain chips (js/shell/terrain.js#terrainChips) as fact chips; '' when nothing is known. */

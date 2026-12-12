@@ -826,3 +826,86 @@ td.num, th.num { text-align: right; }
 .kind-switch .kind-button[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--surface-canvas); font-weight: 600; }
 .nearby-kind + .nearby-kind { margin-top: 8px; }
 .nearby-list { margin-top: 4px; }
+
+/* ---------- 0.2.0 Tourist Destination: readiness, «รอบแหล่งนี้», quadrant and calendar (js/context.js) ---------- */
+.ctx-section { gap: 10px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.ctx-section > .section-heading { flex-wrap: wrap; row-gap: 2px; }
+.ctx-section > .section-heading .hint { white-space: normal; }
+/* the panel's one column is the panel's width, whatever a section's widest content (the calendar table) asks */
+.panel-view { grid-template-columns: minmax(0, 1fr); }
+.ctx-cal-wrap { max-width: 100%; overflow-x: auto; }
+.ctx-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ctx-tile { position: relative; display: grid; gap: 2px; align-content: start; padding: 10px 10px 10px 36px; border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--surface-raised); min-width: 0; }
+.ctx-tile .ctx-pic { position: absolute; left: 10px; top: 11px; width: 18px; height: 18px; font-size: 18px; color: var(--text-secondary); }
+.ctx-label { font-size: 12px; line-height: 1.35; color: var(--text-secondary); overflow-wrap: anywhere; }
+.ctx-value { font-size: 12px; color: var(--text-secondary); }
+.ctx-value strong { font-size: 20px; line-height: 1.25; font-weight: 400; color: var(--text-primary); }
+.ctx-sub { font-size: 11.5px; color: var(--text-metadata); }
+.ctx-meter { display: flex; align-items: center; gap: 6px; min-height: 18px; }
+.ctx-level { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; }
+.ctx-level.is-none { color: var(--text-metadata); }
+.level-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.level-meter i { box-sizing: border-box; width: 7px; border: 1px solid var(--text-secondary); border-radius: 1px; }
+.level-meter i:nth-child(1) { height: 5px; }
+.level-meter i:nth-child(2) { height: 7px; }
+.level-meter i:nth-child(3) { height: 9px; }
+.level-meter i:nth-child(4) { height: 11px; }
+.level-meter i:nth-child(5) { height: 14px; }
+.level-meter i.on { border-color: var(--text-primary); background: var(--text-primary); }
+/* an empty step is a low stub, so the level reads by shape whatever the data colour is on the theme (DATAVIZ-03) */
+.level-meter i:not(.on) { height: 3px; border-color: var(--text-metadata); }
+.ctx-radius { display: flex; flex-wrap: wrap; gap: 6px; }
+.ctx-radius-button { min-height: 36px; padding: 4px 14px; }
+.ctx-radius-button[aria-pressed="true"] { border-color: var(--text-primary); background: var(--surface-alt); color: var(--text-primary); font-weight: 600; }
+.ctx-highs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; }
+.ctx-highs-label { color: var(--text-secondary); }
+.ctx-high { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 2px 10px; border: 1px solid var(--border-default); border-radius: 999px; background: var(--surface-card); }
+.ctx-river { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 12.5px; line-height: 1.5; }
+.ctx-rule { margin: 0; font-size: 12.5px; line-height: 1.5; }
+.ctx-rule .hint-pic { margin-right: 4px; vertical-align: -3px; }
+.ctx-river { color: var(--text-primary); }
+.ctx-loading { margin: 8px 0; }
+.ctx-finding { margin: 0; font-size: 14px; line-height: 1.5; }
+.ctx-plot { margin: 0; display: grid; gap: 4px; }
+.ctx-plot svg { display: block; width: 100%; height: auto; max-height: 240px; }
+.ctx-axes { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--text-secondary); }
+.ctx-axes .hint-pic { margin-right: 3px; }
+.ctx-plot-frame { fill: none; stroke: var(--border-default); stroke-width: 1; }
+.ctx-plot-mid { stroke: var(--border-emphasis); stroke-width: 1; stroke-dasharray: 3 3; }
+.ctx-dot { fill: var(--text-metadata); stroke: var(--surface-card); stroke-width: 0.6; }
+.ctx-dot-own { fill: var(--text-primary); stroke: var(--surface-card); stroke-width: 1.5; }
+.ctx-dot-own-halo { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.ctx-bin { stroke: var(--surface-card); stroke-width: 0.5; }
+.ctx-quad-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+.ctx-quad-key li { display: grid; gap: 1px; padding: 6px 8px; border: 1px solid var(--border-hairline); border-radius: 8px; }
+.ctx-quad-key li.is-own { border: 2px solid var(--text-primary); padding: 5px 7px; }
+.ctx-quad-name { line-height: 1.35; }
+.ctx-quad-count { color: var(--text-secondary); }
+.ctx-months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; align-items: end; }
+.ctx-months li { display: grid; justify-items: center; gap: 2px; min-width: 0; }
+.ctx-month-col { display: flex; align-items: flex-end; width: 100%; height: 48px; border-bottom: 1px solid var(--border-default); }
+.ctx-month-bar { display: block; width: 100%; border: 1px solid var(--text-secondary); border-bottom: 0; border-radius: 2px 2px 0 0; }
+.ctx-month-value { font-size: 10.5px; color: var(--text-secondary); }
+.ctx-month-name { font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; }
+.ctx-months li.is-busy .ctx-month-name { color: var(--text-primary); font-weight: 600; }
+.ctx-months li.is-quiet .ctx-month-name { text-decoration: underline dotted; text-underline-offset: 3px; }
+.ctx-month-note { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 12.5px; color: var(--text-secondary); }
+.ctx-busy { color: var(--text-primary); }
+.ctx-cal { width: 100%; min-width: 0; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 10.5px; }
+.ctx-cal th { font-weight: 400; color: var(--text-secondary); text-align: center; padding: 0; white-space: nowrap; overflow: hidden; }
+.ctx-cal th[scope="row"] { text-align: left; width: 40px; overflow: visible; }
+.ctx-cal td { height: 22px; text-align: center; border-radius: 3px; padding: 0; }
+.ctx-cal td.is-zero { outline: 1px dashed var(--data-zero-outline, var(--border-default)); outline-offset: -2px; }
+.share-track { position: relative; overflow: visible; }
+.share-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-primary); border-radius: 1px; }
+.share-key { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; }
+.share-tick-key { display: inline-block; width: 2px; height: 14px; background: var(--text-primary); border-radius: 1px; }
+.share-lift { display: block; margin: 2px 0 0; font-size: 11.5px; color: var(--text-secondary); }
+.share-list .mix-value small { display: block; }
+@media (max-width: 420px) {
+  .ctx-tile { padding: 9px 8px 9px 32px; }
+  .ctx-tile .ctx-pic { left: 8px; }
+  .ctx-value strong { font-size: 18px; }
+  .ctx-cal { font-size: 9.5px; border-spacing: 1px; }
+  .ctx-cal th[scope="row"] { width: 36px; }
+}

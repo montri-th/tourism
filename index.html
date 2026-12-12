@@ -6,17 +6,17 @@
   <meta name="robots" content="noindex, nofollow">
   <!-- Languages this page carries (citymeter-shell 0.5.1, js/shell/i18n.js): Thai is the source; ?lang=en reads it in English. -->
   <meta name="citymeter:languages" content="th en">
-  <link rel="alternate" hreflang="th" href="https://montri-th.github.io/tourism/">
-  <link rel="alternate" hreflang="en" href="https://montri-th.github.io/tourism/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://montri-th.github.io/tourism/">
-  <title>Tourism · CityMETER</title>
-  <meta name="description" content="แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร — แผนที่ 3 มิติของแหล่งท่องเที่ยว กิจกรรม และชุมชนทั่วประเทศ รายเขต/อำเภอ จากชุดข้อมูลท่องเที่ยวของ CityMETER">
+  <link rel="alternate" hreflang="th" href="https://montri-th.github.io/touristdestination/">
+  <link rel="alternate" hreflang="en" href="https://montri-th.github.io/touristdestination/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://montri-th.github.io/touristdestination/">
+  <title>Tourist Destination · CityMETER</title>
+  <meta name="description" content="แหล่งท่องเที่ยวอยู่ตรงไหน และรอบ ๆ พร้อมรับนักท่องเที่ยวแค่ไหน — แผนที่ 3 มิติของแหล่งท่องเที่ยวทั่วประเทศ กับห้องพัก รถไฟฟ้า กิจกรรมตลอดปี และชุมชนรอบแต่ละแหล่ง รายเขต/อำเภอ">
   <meta name="theme-color" content="#F6F7F3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#11191D" media="(prefers-color-scheme: dark)">
-  <meta property="og:title" content="Tourism · CityMETER">
-  <meta property="og:description" content="แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร — แผนที่ 3 มิติของแหล่งท่องเที่ยวทั่วประเทศ ระดับเขต/อำเภอ">
+  <meta property="og:title" content="Tourist Destination · CityMETER">
+  <meta property="og:description" content="แหล่งท่องเที่ยวอยู่ตรงไหน และรอบ ๆ พร้อมรับนักท่องเที่ยวแค่ไหน — แผนที่ 3 มิติของแหล่งท่องเที่ยวทั่วประเทศ กับห้องพัก รถไฟฟ้า กิจกรรมตลอดปี และชุมชนรอบแต่ละแหล่ง รายเขต/อำเภอ">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://montri-th.github.io/tourism/">
+  <meta property="og:url" content="https://montri-th.github.io/touristdestination/">
   <style id="launch-critical-styles">
     html{background:#F6F7F3}html[data-theme="dark"]{background:#11191D}
     #launch-status{position:fixed;inset:48px 0 0;z-index:30;display:grid;place-items:center;padding:20px;background:var(--surface-canvas,#F6F7F3);color:var(--text-primary,#182327);overflow:auto;font:400 14px/1.65 "Bai Jamjuree",sans-serif}
@@ -30,67 +30,68 @@
     .launch-card :focus-visible{outline:3px solid var(--interaction-focus-ring,#176B82);outline-offset:3px}
     @media(max-width:420px){#launch-status{padding:16px}.launch-card{padding:20px}.launch-card h2{font-size:21px}}
   </style>
-  <script src="js/shell/launch.js?v=20261209-r1" data-public="https://montri-th.github.io/tourism/" data-name="Tourism" data-theme-key="citymeter-tourism-theme" data-reading="แหล่งท่องเที่ยว" data-reading-en="tourism data" data-boundary-en="district boundaries"></script>
+  <script src="js/shell/launch.js?v=20261212-r1" data-public="https://montri-th.github.io/touristdestination/" data-name="Tourist Destination" data-theme-key="citymeter-touristdestination-theme" data-reading="แหล่งท่องเที่ยว" data-reading-en="tourist destination data" data-boundary-en="district boundaries"></script>
   <link rel="icon" href="assets/icons/icon-portfolio-32.png" sizes="32x32">
   <link rel="icon" href="assets/icons/icon-portfolio-16.png" sizes="16x16">
   <link rel="icon" href="assets/icons/icon-portfolio-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="assets/icons/icon-portfolio-180.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="assets/lds/build-kit/fonts.css?v=20261209-r1">
-  <link rel="stylesheet" href="assets/theme.css?v=20261209-r1">
-  <link rel="stylesheet" href="styles.css?v=20261209-r1">
-  <link rel="stylesheet" href="navigation.css?v=20261209-r1">
+  <link rel="stylesheet" href="assets/lds/build-kit/fonts.css?v=20261212-r1">
+  <link rel="stylesheet" href="assets/theme.css?v=20261212-r1">
+  <link rel="stylesheet" href="styles.css?v=20261212-r1">
+  <link rel="stylesheet" href="navigation.css?v=20261212-r1">
   <!-- Every ES module carries the release cache tag (not only the entry files): a browser can never pair a new
        entry with a module cached from the previous release. Keep in step with the ?v= tags above (tests/release.test.js). -->
   <script type="importmap">
   {
     "imports": {
-      "./js/app.js": "./js/app.js?v=20261209-r1",
-      "./js/area-insight.js": "./js/area-insight.js?v=20261209-r1",
-      "./js/ask.js": "./js/ask.js?v=20261209-r1",
-      "./js/areas.js": "./js/areas.js?v=20261209-r1",
-      "./js/breadcrumb.js": "./js/breadcrumb.js?v=20261209-r1",
-      "./js/chart-model.js": "./js/chart-model.js?v=20261209-r1",
-      "./js/charts.js": "./js/charts.js?v=20261209-r1",
-      "./js/cues.js": "./js/cues.js?v=20261209-r1",
-      "./js/frames.js": "./js/frames.js?v=20261209-r1",
-      "./js/labels.js": "./js/labels.js?v=20261209-r1",
-      "./js/lang.js": "./js/lang.js?v=20261209-r1",
-      "./js/lang-en.js": "./js/lang-en.js?v=20261209-r1",
-      "./js/map-layers.js": "./js/map-layers.js?v=20261209-r1",
-      "./js/massing.js": "./js/massing.js?v=20261209-r1",
-      "./js/model.js": "./js/model.js?v=20261209-r1",
-      "./js/navigation.js": "./js/navigation.js?v=20261209-r1",
-      "./js/panel.js": "./js/panel.js?v=20261209-r1",
-      "./js/pins.js": "./js/pins.js?v=20261209-r1",
-      "./js/profile-model.js": "./js/profile-model.js?v=20261209-r1",
-      "./js/provinces.js": "./js/provinces.js?v=20261209-r1",
-      "./js/scales.js": "./js/scales.js?v=20261209-r1",
-      "./js/stations.js": "./js/stations.js?v=20261209-r1",
-      "./js/vendor/earcut.js": "./js/vendor/earcut.js?v=20261209-r1",
-      "./js/shell/area-path.js": "./js/shell/area-path.js?v=20261209-r1",
-      "./js/shell/breadcrumb.js": "./js/shell/breadcrumb.js?v=20261209-r1",
-      "./js/shell/building-join.js": "./js/shell/building-join.js?v=20261209-r1",
-      "./js/shell/building-units.js": "./js/shell/building-units.js?v=20261209-r1",
-      "./js/shell/camera.js": "./js/shell/camera.js?v=20261209-r1",
-      "./js/shell/datasets.js": "./js/shell/datasets.js?v=20261209-r1",
-      "./js/shell/geometry.js": "./js/shell/geometry.js?v=20261209-r1",
-      "./js/shell/header.js": "./js/shell/header.js?v=20261209-r1",
-      "./js/shell/i18n.js": "./js/shell/i18n.js?v=20261209-r1",
-      "./js/shell/map-style.js": "./js/shell/map-style.js?v=20261209-r1",
-      "./js/shell/maplibre-guard.js": "./js/shell/maplibre-guard.js?v=20261209-r1",
-      "./js/shell/mvt.js": "./js/shell/mvt.js?v=20261209-r1",
-      "./js/shell/navigation.js": "./js/shell/navigation.js?v=20261209-r1",
-      "./js/shell/terrain.js": "./js/shell/terrain.js?v=20261209-r1",
-      "./js/shell/title.js": "./js/shell/title.js?v=20261209-r1",
-      "./js/shell/url.js": "./js/shell/url.js?v=20261209-r1",
-      "./js/shell/vendors.js": "./js/shell/vendors.js?v=20261209-r1",
-      "./js/shell/venue-xray.js": "./js/shell/venue-xray.js?v=20261209-r1"
+      "./js/app.js": "./js/app.js?v=20261212-r1",
+      "./js/area-insight.js": "./js/area-insight.js?v=20261212-r1",
+      "./js/ask.js": "./js/ask.js?v=20261212-r1",
+      "./js/areas.js": "./js/areas.js?v=20261212-r1",
+      "./js/breadcrumb.js": "./js/breadcrumb.js?v=20261212-r1",
+      "./js/chart-model.js": "./js/chart-model.js?v=20261212-r1",
+      "./js/charts.js": "./js/charts.js?v=20261212-r1",
+      "./js/context.js": "./js/context.js?v=20261212-r1",
+      "./js/cues.js": "./js/cues.js?v=20261212-r1",
+      "./js/frames.js": "./js/frames.js?v=20261212-r1",
+      "./js/labels.js": "./js/labels.js?v=20261212-r1",
+      "./js/lang.js": "./js/lang.js?v=20261212-r1",
+      "./js/lang-en.js": "./js/lang-en.js?v=20261212-r1",
+      "./js/map-layers.js": "./js/map-layers.js?v=20261212-r1",
+      "./js/massing.js": "./js/massing.js?v=20261212-r1",
+      "./js/model.js": "./js/model.js?v=20261212-r1",
+      "./js/navigation.js": "./js/navigation.js?v=20261212-r1",
+      "./js/panel.js": "./js/panel.js?v=20261212-r1",
+      "./js/pins.js": "./js/pins.js?v=20261212-r1",
+      "./js/profile-model.js": "./js/profile-model.js?v=20261212-r1",
+      "./js/provinces.js": "./js/provinces.js?v=20261212-r1",
+      "./js/scales.js": "./js/scales.js?v=20261212-r1",
+      "./js/stations.js": "./js/stations.js?v=20261212-r1",
+      "./js/vendor/earcut.js": "./js/vendor/earcut.js?v=20261212-r1",
+      "./js/shell/area-path.js": "./js/shell/area-path.js?v=20261212-r1",
+      "./js/shell/breadcrumb.js": "./js/shell/breadcrumb.js?v=20261212-r1",
+      "./js/shell/building-join.js": "./js/shell/building-join.js?v=20261212-r1",
+      "./js/shell/building-units.js": "./js/shell/building-units.js?v=20261212-r1",
+      "./js/shell/camera.js": "./js/shell/camera.js?v=20261212-r1",
+      "./js/shell/datasets.js": "./js/shell/datasets.js?v=20261212-r1",
+      "./js/shell/geometry.js": "./js/shell/geometry.js?v=20261212-r1",
+      "./js/shell/header.js": "./js/shell/header.js?v=20261212-r1",
+      "./js/shell/i18n.js": "./js/shell/i18n.js?v=20261212-r1",
+      "./js/shell/map-style.js": "./js/shell/map-style.js?v=20261212-r1",
+      "./js/shell/maplibre-guard.js": "./js/shell/maplibre-guard.js?v=20261212-r1",
+      "./js/shell/mvt.js": "./js/shell/mvt.js?v=20261212-r1",
+      "./js/shell/navigation.js": "./js/shell/navigation.js?v=20261212-r1",
+      "./js/shell/terrain.js": "./js/shell/terrain.js?v=20261212-r1",
+      "./js/shell/title.js": "./js/shell/title.js?v=20261212-r1",
+      "./js/shell/url.js": "./js/shell/url.js?v=20261212-r1",
+      "./js/shell/vendors.js": "./js/shell/vendors.js?v=20261212-r1",
+      "./js/shell/venue-xray.js": "./js/shell/venue-xray.js?v=20261212-r1"
     }
   }
   </script>
-  <script type="module" src="js/app.js?v=20261209-r1"></script>
-  <script type="module" src="js/navigation.js?v=20261209-r1"></script>
+  <script type="module" src="js/app.js?v=20261212-r1"></script>
+  <script type="module" src="js/navigation.js?v=20261212-r1"></script>
 </head>
 <body>
 <a class="skip" href="#panel">ข้ามไปแผงข้อมูล</a>
@@ -100,7 +101,7 @@
     <img src="assets/icons/icon-portfolio-32.png" alt="" width="24" height="24"><span>CityMETER</span>
   </a>
   <span class="brand-divider" aria-hidden="true">/</span>
-  <span class="product-name">Tourism</span>
+  <span class="product-name">Tourist Destination</span>
   <div class="top-actions">
     <a class="text-link" href="PRODUCT_STATEMENT.md" target="_blank" rel="noopener">Product statement</a>
     <label class="theme-control"><span class="theme-visible-label">ธีม</span>
@@ -114,11 +115,11 @@
 
 <section id="launch-status" role="status" aria-live="polite" aria-busy="true" aria-labelledby="launch-title">
   <div class="launch-card">
-    <p class="eyebrow">CITYMETER TOURISM</p>
+    <p class="eyebrow">CITYMETER TOURIST DESTINATION</p>
     <h2 id="launch-title">กำลังโหลดข้อมูล</h2>
     <p id="launch-message">กำลังอ่านข้อมูลแหล่งท่องเที่ยวและขอบเขตเขต/อำเภอ</p>
-    <p><a id="launch-public" href="https://montri-th.github.io/tourism/">https://montri-th.github.io/tourism/</a></p>
-    <div class="launch-actions"><button id="launch-retry" type="button" hidden>ลองโหลดใหม่</button><a href="https://github.com/montri-th/tourism" target="_blank" rel="noopener">ดูที่มาใน GitHub</a></div>
+    <p><a id="launch-public" href="https://montri-th.github.io/touristdestination/">https://montri-th.github.io/touristdestination/</a></p>
+    <div class="launch-actions"><button id="launch-retry" type="button" hidden>ลองโหลดใหม่</button><a href="https://github.com/montri-th/touristdestination" target="_blank" rel="noopener">ดูที่มาใน GitHub</a></div>
     <details id="launch-debug" hidden><summary>รายละเอียดเพื่อแจ้งปัญหา</summary><pre id="launch-diagnostics"></pre></details>
     <noscript><p>หน้านี้ต้องใช้ JavaScript เพื่ออ่านข้อมูลและแสดงแผนที่ กรุณาเปิด JavaScript แล้วลองใหม่ หรือเปิดลิงก์เว็บสาธารณะด้านบน</p></noscript>
   </div>
@@ -209,8 +210,8 @@
       <p class="sheet-links"><button id="open-help-sheet" type="button" class="link-button" aria-haspopup="dialog" aria-controls="usage-help">วิธีใช้</button><a class="text-link" href="PRODUCT_STATEMENT.md" target="_blank" rel="noopener">Product statement</a></p>
       <div class="dataset-heading">
         <p class="eyebrow">CITYMETER · LOCATION</p>
-        <h1 id="dataset-title" tabindex="-1">Tourism</h1>
-        <p class="intro">แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร</p>
+        <h1 id="dataset-title" tabindex="-1">Tourist Destination</h1>
+        <p class="intro">แหล่งท่องเที่ยวอยู่ตรงไหน และรอบ ๆ พร้อมรับนักท่องเที่ยวแค่ไหน</p>
       </div>
       <form id="filters" class="filters" autocomplete="off">
         <label class="search-field">
@@ -236,21 +237,22 @@
 
 <dialog id="usage-help" class="usage-dialog" aria-labelledby="usage-help-title" aria-describedby="usage-help-intro">
   <div class="help-heading">
-    <div><p class="eyebrow">CITYMETER TOURISM</p><h2 id="usage-help-title">วิธีใช้</h2></div>
+    <div><p class="eyebrow">CITYMETER TOURIST DESTINATION</p><h2 id="usage-help-title">วิธีใช้</h2></div>
     <button id="close-help" type="button">ปิดวิธีใช้</button>
   </div>
-  <p id="usage-help-intro" class="help-intro">เมือง 3 มิติ โฟกัสเขต/อำเภอที่มีแหล่งท่องเที่ยวมากที่สุด — กดพื้นที่ สถานี หรือหมุด เพื่อดูลึกถึงจุดและสิ่งที่อยู่รอบ ๆ</p>
+  <p id="usage-help-intro" class="help-intro">เมือง 3 มิติ โฟกัสเขต/อำเภอที่มีแหล่งท่องเที่ยวมากที่สุด — กดพื้นที่ สถานี หรือหมุด เพื่อดูความพร้อมของพื้นที่และสิ่งที่อยู่รอบแหล่งท่องเที่ยว</p>
   <ol class="help-steps">
     <li><strong>ข้อค้นพบ</strong><p>ของในจังหวัดอยู่ในเขต/อำเภออันดับต้น (ไม่เกิน 3) กี่เปอร์เซ็นต์ · พื้นที่อันดับ 1 นอกจังหวัด</p></li>
     <li><strong>แหล่งท่องเที่ยว | กิจกรรม | ชุมชน</strong><p>สามชุดจากชุดข้อมูลท่องเที่ยวของ CityMETER · อ่านทีละชุด ไม่รวมกัน · กิจกรรมนับเป็นรายการตามวันที่จัด</p></li>
     <li><strong>สีพื้นที่</strong><p>สีเข้ม = มาก (41 ระดับ) · กรอบไม่มีสี = 0 · “ทั้งประเทศ” แสดงรายจังหวัด</p></li>
     <li><strong>หมุด</strong><p>1 สัญลักษณ์ = 1 รายการ · สีและรูปทรง = ประเภท · จุดสีเทา = นอกโฟกัส · ชุมชนใช้จุดอ้างอิงของพื้นที่ตามต้นทาง</p></li>
-    <li><strong>รอบ ๆ</strong><p>เปิดรายการแล้วเห็นแหล่งท่องเที่ยว กิจกรรม และชุมชนในระยะตรง 1 กม. · รายการที่ใช้จุดเดียวกัน · ภูมิประเทศ</p></li>
+    <li><strong>ความพร้อมรับนักท่องเที่ยว</strong><p>เขต/อำเภอและจังหวัด: ห้องพัก ผู้เข้าพัก รถไฟฟ้า กิจกรรม และชุมชน พร้อมระดับเทียบทุกพื้นที่ · แหล่งท่องเที่ยวเทียบห้องพัก · เดือนที่กิจกรรมคึกและเงียบ</p></li>
+    <li><strong>รอบแหล่งนี้</strong><p>เปิดแหล่งท่องเที่ยวแล้วเห็นสิ่งที่อยู่ใน 1, 3 และ 5 กม. พร้อมระดับเทียบทุกแหล่ง · ข้ามแม่น้ำนับผ่านสะพานหรืออุโมงค์ · รายการที่ใช้จุดเดียวกัน · ภูมิประเทศ</p></li>
     <li><strong>สถานีรถไฟฟ้า</strong><p>วงกลมเล็ก = สถานีที่เปิดแล้ว · กดเพื่อดูรายการรอบ 500 ม.</p></li>
     <li><strong>เส้นทาง กราฟ ตาราง</strong><p>ประเทศไทย › จังหวัด › เขต/อำเภอ · “ดูใน CityMETER” เปิดพื้นที่เดียวกันในระบบจริง · “เปิดกราฟ” เทียบพื้นที่ · “รายชื่อ” เปิดตาราง</p></li>
   </ol>
   <p class="help-keyboard"><strong>คีย์บอร์ด:</strong> Tab ไปยังปุ่ม · ลูกศรเลื่อนระหว่างหมุดบนแผนที่ (เมื่อซูมใกล้) และสลับชุดข้อมูล · Enter เลือก · Escape ปิด</p>
-  <p class="help-links"><a href="https://montri-th.github.io/tourism/" id="help-public-site">เว็บ Tourism</a> · <a href="https://github.com/montri-th/tourism" target="_blank" rel="noopener">ที่มาใน GitHub</a> · <a href="DATA_METHOD.md" target="_blank" rel="noopener">วิธีจัดทำข้อมูล</a></p>
+  <p class="help-links"><a href="https://montri-th.github.io/touristdestination/" id="help-public-site">เว็บ Tourist Destination</a> · <a href="https://github.com/montri-th/touristdestination" target="_blank" rel="noopener">ที่มาใน GitHub</a> · <a href="DATA_METHOD.md" target="_blank" rel="noopener">วิธีจัดทำข้อมูล</a></p>
 </dialog>
 
 <div id="announcement" role="status" class="sr-only"></div>

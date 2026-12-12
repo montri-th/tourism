@@ -1,17 +1,17 @@
 {
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
-  "productId": "citymeter-tourism",
-  "productVersion": "0.1.4",
-  "updatedOn": "2026-11-27",
+  "productId": "citymeter-touristdestination",
+  "productVersion": "0.2.0",
+  "updatedOn": "2026-12-12",
   "documentType": "product-brief",
   "datasetReadOn": "2026-11-27",
   "language": "th (en draft from the Thai)",
-  "productName": "CityMETER Tourism",
-  "repository": "https://github.com/montri-th/tourism",
-  "liveUrl": "https://montri-th.github.io/tourism/",
+  "productName": "CityMETER Tourist Destination",
+  "repository": "https://github.com/montri-th/touristdestination",
+  "liveUrl": "https://montri-th.github.io/touristdestination/",
   "productStatement": "../PRODUCT_STATEMENT.md",
-  "job": "แหล่งท่องเที่ยวกระจุกอยู่ตรงไหน และรอบ ๆ มีกิจกรรมกับชุมชนอะไร — แล้วเจาะลงถึงสถานี จุด และสิ่งที่อยู่รอบจุด",
+  "job": "แหล่งท่องเที่ยวอยู่ตรงไหน และรอบ ๆ พร้อมรับนักท่องเที่ยวแค่ไหน — ห้องพัก ผู้เข้าพักโดยประมาณ รถไฟฟ้า กิจกรรมตลอดปี และชุมชน ระดับแหล่ง เขต/อำเภอ และจังหวัด",
   "audiences": [
     "สำนักงานการท่องเที่ยวและกีฬาจังหวัด ททท. สำนักงานภาค และ อปท.",
     "ผู้พัฒนาโครงการโรงแรม ค้าปลีก และอาหาร",
@@ -30,6 +30,7 @@
     "CityMETER production"
   ],
   "changesSince": {
+    "0.2.0": "Tourist Destination (owner 2026-12-12): repository, URL and page reframed from Tourism to Tourist Destination up to the product statement; the panel explains readiness with data visuals as Commercial District and Shopping Center do — readiness tiles with levels among 928 districts or 77 provinces, destinations × rooms quadrant, activity calendar (2566–2568), group shares against the whole country, and «รอบแหล่งนี้» at 1, 3 and 5 km under the river rule (data/context/, scripts/build-context.py)",
     "0.1.1": "the buildings credit of the map reads in English (“| อาคาร:” was left Thai, live walk 2026-11-27); live verification recorded in VERIFICATION.md",
     "0.1.0": "first release (owner 2026-11-27): the CityMETER Hotel 0.7.5 contract on the three tourism supply accounts; citymeter-shell 0.6.6 (Tourism in the dataset picker)"
   },
@@ -184,8 +185,10 @@
   },
   "contextContract": {
     "rail": "CityMETER Transit release transit-data-2026-10-31-r1: nearest operating station ≤ 2 km and nearest station under construction ≤ 2 km per record, straight line, build time; “ใกล้รถไฟฟ้า” = ≤ 500 m of an operating station",
-    "around": "page time: the records of every account within 1 km of a record, straight line, count + nearest three per account (js/profile-model.js#nearbyOf); records on the same point listed apart (≤ 8)",
-    "hotel": "every district links the same district in CityMETER · Hotel (?at={province}/D/{district}); no hotel data is read"
+    "around": "page time, the nearby list: the records of every account within 1 km of a record, straight line, count + nearest three per account (js/profile-model.js#nearbyOf), leaving out the records the river rule puts beyond 1 km (data/context/around d1); records on the same point listed apart (≤ 8)",
+    "hotel": "rooms, lodging records and modelled guests from montri-th/hotel@0e62d2e data/hotels.json (0.7.9) at build time (scripts/build-context.py); every district still links the same district in CityMETER · Hotel",
+    "readiness": "data/context/areas.json: every district (928) and province (77) — destinations, activities, communities, lodging, recorded rooms, guests a year (model: rooms × the province’s guests per recorded room, MOTS Table 17.1 2567; provinces show the ministry’s own guests, visitors and occupancy), operating rail stations; levels = mid-rank percentile among the peers; js/context.js#readinessSection",
+    "aroundRadii": "data/context/around/{PROV}.json: every record, what is within 1, 3 and 5 km under the river rule (the record’s bank straight; across a barrier river through the nearest crossing, ferries not counted; scripts/crossing/ from montri-th/commercialdistrict@be4c6f2), levels among the records of its kind, activities within 3 km by month; js/context.js#aroundSection"
   },
   "contextActionsContract": {
     "module": "js/ask.js",
@@ -332,7 +335,8 @@
       "open-charts",
       "open-table",
       "clear-filter",
-      "leave-area"
+      "leave-area",
+      "around-radius"
     ],
     "models": {
       "overview": "js/profile-model.js#buildOverview",
@@ -479,9 +483,9 @@
   ],
   "delivery": {
     "site": "GitHub Pages from main /root",
-    "handoff": "dist/CityMETER-Tourism-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
+    "handoff": "dist/CityMETER-TouristDestination-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
     "liveCheck": "npm run verify:live",
-    "cacheTag": "?v=20261209-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
+    "cacheTag": "?v=20261212-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
   },
   "namesContract": {
     "th": "the source’s Thai name",

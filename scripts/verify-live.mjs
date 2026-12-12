@@ -5,7 +5,7 @@
  * report (default evidence/live-attestation.json) and exits non-zero on any
  * mismatch so a release cannot be reported as verified from local bytes.
  *
- *   node scripts/verify-live.mjs [--base https://montri-th.github.io/tourism/] [--out file]
+ *   node scripts/verify-live.mjs [--base https://montri-th.github.io/touristdestination/] [--out file]
  *
  * Only audience-delivered files are compared (docs, data, assets, code);
  * tests, scripts and dotfiles are not published by GitHub Pages in a
@@ -19,7 +19,7 @@ import {fileURLToPath} from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
-const base = opt('--base', 'https://montri-th.github.io/tourism/');
+const base = opt('--base', 'https://montri-th.github.io/touristdestination/');
 const out = resolve(opt('--out', join(root, 'evidence/live-attestation.json')));
 const manifest = JSON.parse(readFileSync(join(root, 'handoff/handoff-manifest.json'), 'utf8'));
 const published = p => !p.startsWith('tests/') && !p.startsWith('scripts/') && !p.startsWith('.') && p !== 'package.json';

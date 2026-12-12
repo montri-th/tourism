@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the district index and district outlines of CityMETER · Tourism (the same builder as CityMETER · Hotel and Fitness).
+"""Build the district index and district outlines of CityMETER · Tourist Destination (the same builder as CityMETER · Hotel and Fitness).
 
 The analytical unit of this product is the เขต/อำเภอ (DISTRICT) of CityMETER production. Its outlines are the
 display outlines CityMETER · Pharmacy already published from the same production API (montri-th/pharmacy,

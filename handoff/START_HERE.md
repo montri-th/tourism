@@ -1,6 +1,6 @@
-# CityMETER Tourism — Developer Handoff
+# CityMETER Tourist Destination — Developer Handoff
 
-รุ่นเผยแพร่ 0.1.1 · 27 พ.ย. 2569 · ชีตวิจัยอ่าน 27 พ.ย. 2569
+รุ่นเผยแพร่ 0.2.0 · 12 ธ.ค. 2569 (ชื่อเดิม CityMETER Tourism จนถึง 0.1.4) · ชีตวิจัยอ่าน 27 พ.ย. 2569 · ส่วนความพร้อมและรอบแหล่ง (`data/context/`) สร้าง 12 ธ.ค. 2569
 
 เริ่มอ่าน `source/handoff/README.md` จากนั้น Product Statement (`source/PRODUCT_STATEMENT.md` + `source/handoff/product-statement.json`), Product Brief และ Implementation Plan ในโฟลเดอร์ `source/handoff` ทั้ง `.md` และ `.json` ใช้คู่กัน
 
@@ -8,7 +8,7 @@
 
 ชุดนี้มี source code (ES modules มีคอมเมนต์สัญญาทุกโมดูล), datasets (ดัชนีเขต/อำเภอ + ขอบเขต 77 จังหวัด + แหล่งท่องเที่ยว กิจกรรม ชุมชน สถานี), assets ที่ตรวจ hash แล้ว, unit tests บนข้อมูลจริง, JSON Schema 1.5.0, acceptance criteria A1–A15, สคริปต์สร้างข้อมูล/ขอบเขต/ใบรับ/manifest/bundle ตรวจ LDS parity และตรวจ live bytes อ่าน `source/AGENTS.md` ก่อนแก้ไข
 
-เว็บจริง: https://montri-th.github.io/tourism/
-Repository: https://github.com/montri-th/tourism
+เว็บจริง: https://montri-th.github.io/touristdestination/ · https://citymeter.pages.dev/touristdestination/
+Repository: https://github.com/montri-th/touristdestination
 
 `RELEASE_RECEIPT.json` (ถ้ามีในชุด) ผูกชุดส่งต่อกับ commit ผล GitHub Pages และ live attestation ส่วน `evidence/` เป็นหลักฐานหน้าจอและผลเทียบ hash ของไฟล์บนเว็บ แยกจาก source ที่ commit แล้ว

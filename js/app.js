@@ -1,5 +1,5 @@
 /**
- * CityMETER · Tourism — application orchestration.
+ * CityMETER · Tourist Destination — application orchestration.
  *
  * One committed selection drives everything. Three row scopes, named the same way everywhere:
  *   scopeRows — rows of the measure's account after the search/group/type/year/province filters, BEFORE any district
@@ -57,6 +57,7 @@ import {installAreaLayers, installAreaLabels, buildAreaModel, setFillSwitchZoom,
 import {installProvinceLayers, buildProvinceModel, PROVINCE_FILL_MAX_ZOOM, PROVINCE_LABEL_MAX_ZOOM} from './provinces.js';
 import {createFrameStore, provinceLocator} from './frames.js';
 import {buildOverview, buildAreaProfile, buildPlaceDetail, buildBuildingProfile, buildStationProfile, stationsOf, listOrder, STATION_RADIUS_M} from './profile-model.js';
+import {aroundSection, aroundEntry, areaRecord, readinessSection, quadrantSection, calendarSection, calendarOf, sharesOf, DEFAULT_RADIUS, RADII, CAL_SPAN} from './context.js';
 import {renderOverview, renderArea, renderBuilding, renderPlace, renderStation, renderFilterChips, terrainChipsHTML, subLine, esc, num, pct, words, meters, dateRange} from './panel.js';
 import {installStationLayer} from './stations.js';
 import {joinBuildings, nearestBuilding, buildingsAtPoints} from './shell/building-join.js';
@@ -82,7 +83,7 @@ const NARROWING = ['search', 'group', 'type', 'year'];
 const BANGKOK = {center: [100.56, 13.735], zoom: 11.5};
 /** Release tag of this module (index.html import map) — also versions the province frame files. */
 const RELEASE = (() => { try { return new URL(import.meta.url).searchParams.get('v') || ''; } catch { return ''; } })();
-const THEME_KEY = 'citymeter-tourism-theme';
+const THEME_KEY = 'citymeter-touristdestination-theme';
 const KIND_FIELDS = ['group', 'type', 'year'];
 const COLLATOR = new Intl.Collator('th');
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -94,6 +95,8 @@ const state = {
   view: 'areas', page: 0, metric: DEFAULT_METRIC, stationById: new Map(), stationProfile: null, stations: null,
   focusAreaIds: [], autoFocus: true, focusIds: [], selectedArea: '', selectedId: '',
   panel: {mode: 'overview', id: ''}, history: [],
+  // 0.2.0: data/context/areas.json (read once) and data/context/around/{PROV}.json (read when a record of the province opens)
+  context: {areas: null, around: new Map(), radius: DEFAULT_RADIUS},
   map: null, loaded: false, mapTheme: '', popup: null, initialCameraDone: false, tileTemplate: '', budget: mapBudget(), mapRestarts: 0, resumeView: null,
   view3d: true, showAreas: true,
   pins: null, massing: null, areaLayers: null, labels: null, areaModel: null,
@@ -342,8 +345,61 @@ const countClassOf = a => state.areaModel?.byId.get(a.id)?.fill || 'var(--scale-
 function panelCtx() {
   const f = values();
   const osm = /planet\/(\d{4})(\d{2})(\d{2})_/.exec(state.tileTemplate || '');
-  return {meta: state.data.meta || {}, unit: unit(), index: state.index, ctypes: state.data.ctypes, filtered: NARROWING.some(k => f[k]), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : ''};
+  const A = state.context.areas;
+  return {meta: state.data.meta || {}, unit: unit(), index: state.index, ctypes: state.data.ctypes, filtered: NARROWING.some(k => f[k]), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : '',
+    contextInputs: A ? {...A.inputs, osmDate: A.crossing?.osm?.dataTo || ''} : null, national: nationalShares()};
 }
+
+/** The whole country's share of every group of the current account (the ticks of the group bars). */
+function nationalShares() {
+  if (nationalShares.metric !== state.metric) {
+    nationalShares.metric = state.metric;
+    nationalShares.map = Object.fromEntries(sharesOf([], state.data.rows, state.metric, state.data.groups).map(g => [g.id, g.national]));
+  }
+  return nationalShares.map;
+}
+
+/**
+ * The context of a district, a province or the whole country (0.2.0, js/context.js): readiness against the peers,
+ * destinations × rooms of every peer, the activity calendar. '' until data/context/areas.json is read.
+ */
+function areaContextHTML(level, code) {
+  const A = state.context.areas;
+  if (!A) return '';
+  const word = level === 'district' ? 'เขต/อำเภอ' : 'จังหวัด';
+  const table = level === 'district' ? A.districts : A.provinces;
+  const points = table.cols.id.map((c, i) => ({code: c, px: table.levels.dest[i], py: table.levels.rooms[i]}));
+  const rows = level === 'district' ? state.data.rows.filter(r => r.area === code) : level === 'province' ? state.data.rows.filter(r => r.province === code) : state.data.rows;
+  const a = level === 'district' ? areaById(code) : null;
+  const name = level === 'district' ? `${areaWord(a?.province || '')}${a?.name || ''}` : level === 'province' ? provinceByCode(code)?.th || code : 'ทั้งประเทศ';
+  const cal = calendarSection(calendarOf(rows), {hint: `รายการ · ${CAL_SPAN}${level === 'country' ? ' · ทั้งประเทศ' : ''}`});
+  if (level === 'country') return `${quadrantSection(points, '', {name, word, hint: `${num(points.length)} ${word} · ระดับ`})}${cal}`;
+  return `${readinessSection(areaRecord(table, code), {level, peers: table.cols.id.length})}${quadrantSection(points, code, {name, word, hint: `${num(points.length)} ${word} · ระดับ`})}${cal}`;
+}
+
+/** Read data/context/areas.json once; the panel redraws when it arrives (the page works without it). */
+function loadAreasContext() {
+  fetchJSON(`data/context/areas.json?v=${RELEASE}`, {timeout: 30000}).then(json => {
+    if (json?.schema !== 'citymeter-touristdestination-areas/1') throw new Error('Invalid context');
+    state.context.areas = json;
+    if (state.data) renderPanel();
+  }).catch(e => { partial('context'); console.warn('Area context unavailable', e); });
+}
+
+/** The around file of a province: the parsed file, or null while it loads (the panel redraws when it arrives). */
+function aroundFile(province) {
+  const have = state.context.around.get(province);
+  if (have && !(have instanceof Promise)) return have.failed ? null : have;
+  if (!have) {
+    state.context.around.set(province, fetchJSON(`data/context/around/${encodeURIComponent(province)}.json?v=${RELEASE}`, {timeout: 30000}).then(json => {
+      if (json?.schema !== 'citymeter-touristdestination-around/1') throw new Error('Invalid around file');
+      state.context.around.set(province, json);
+    }).catch(e => { state.context.around.set(province, {failed: true}); partial('context'); console.warn('Around unavailable', province, e); })
+      .finally(() => { const r = state.panel.mode === 'place' ? rowById(state.panel.id) : null; if (r?.province === province) renderPanel(); }));
+  }
+  return null;
+}
+
 
 /** Rows for the province frames: current filters WITHOUT the province filter, so every frame keeps its own count. */
 function provinceScopeRows() {
@@ -374,17 +430,28 @@ function renderPanel(summary = summarize(state.rows)) {
   renderCrumbs();
   const groups = state.data.groups, ctx = panelCtx(), metric = state.metric;
   let html = '';
-  if (mode === 'area') html = renderArea(buildAreaProfile(state.scopeRows, id, state.index, groups, {metric, ctypes: state.data.ctypes}), countClassOf, ctx);
+  if (mode === 'area') html = renderArea(buildAreaProfile(state.scopeRows, id, state.index, groups, {metric, ctypes: state.data.ctypes}), countClassOf, {...ctx, areaContext: areaContextHTML('district', id)});
   else if (mode === 'station') html = renderStation(state.stationProfile, ctx);
   else if (mode === 'building') html = renderBuilding(buildBuildingProfile(currentBuilding(), state.index, groups, {metric}), ctx);
-  else if (mode === 'place') html = renderPlace(buildPlaceDetail(rowById(id), {scopeRows: state.scopeRows, allRows: state.data.rows, index: state.index, groups, building: placeBuilding(id)}), ctx);
+  else if (mode === 'place') {
+    const row = rowById(id);
+    const file = row && hasPoint(row) ? aroundFile(row.province) : null;
+    const entry = file ? aroundEntry(file, row) : null;
+    const A = state.context.areas;
+    const peers = state.data.rows.filter(r => r.kind === row?.kind && hasPoint(r)).length;
+    const aroundHTML = entry ? aroundSection(row, entry, {radius: state.context.radius, peers, quadrant: A?.quadrant || null, calendarRadius: file.calendar?.radius || 3000}) : '';
+    const failed = row && state.context.around.get(row.province)?.failed;
+    html = renderPlace(buildPlaceDetail(row, {scopeRows: state.scopeRows, allRows: state.data.rows, index: state.index, groups, building: placeBuilding(id), exclude: entry?.d1 || null}),
+      {...ctx, aroundHTML, around: failed ? false : undefined});
+  }
   state.renderedSig = panelSpatialSig();
   if (!html) {
     const f = values();
     const overview = buildOverview(state.scopeRows, state.index, {province: f.province, groups, ctypes: state.data.ctypes, metric});
     const insight = focusMode() === 'explicit' ? explicitInsight() : state.insight;
     html = renderOverview({insight, summary, overview, focusMode: focusMode(), classOf: countClassOf, provinces: f.province ? [] : provinceSummaries(),
-      unknownProvince: f.province ? 0 : state.scopeRows.filter(r => !r.province).length, province: f.province, stations: stationsOf(state.scopeRows, metric), ctx});
+      unknownProvince: f.province ? 0 : state.scopeRows.filter(r => !r.province).length, province: f.province, stations: stationsOf(state.scopeRows, metric),
+      ctx: {...ctx, areaContext: areaContextHTML(f.province ? 'province' : 'country', f.province)}});
     renderMapAha(insight);
   } else {
     $('map-aha').hidden = true;
@@ -986,6 +1053,16 @@ function onPanelAction(event) {
     case 'filter-type': filterType(value); break;
     case 'filter-year': filterYear(value); break;
     case 'set-metric': setMetric(value); break;
+    case 'around-radius': {
+      const r = Number(value);
+      if (RADII.includes(r) && r !== state.context.radius) {
+        state.context.radius = r;
+        renderPanel();
+        document.querySelector(`.ctx-radius-button[data-value="${r}"]`)?.focus({preventScroll: true});
+        announce(`รัศมี ${r / 1000} กม.`);
+      }
+      break;
+    }
     case 'back': goBack(); break;
     case 'explore-top': exploreTop(); break;
     case 'clear-focus': clearFocus(); break;
@@ -2042,6 +2119,7 @@ const PARTIAL = {
   'data/provinces.geojson': ['กรอบจังหวัด', 'แผนที่ไม่แสดงขอบจังหวัด', 'Province outlines', 'The map shows no province outlines'],
   'frames': ['เส้นขอบเขต/อำเภอ', 'บางจังหวัดไม่แสดงเส้นขอบเขต/อำเภอบนแผนที่', 'District outlines', 'Some provinces show no district outlines on the map'],
   'units': ['รูปอาคารของ CityMETER', 'อาคารบางจังหวัดแสดงจากแผนที่ฐานแทนชุดอาคารของ CityMETER', 'CityMETER building shapes', 'Buildings in some provinces come from the basemap instead of the CityMETER set'],
+  'context': ['ข้อมูลความพร้อมและรอบ ๆ', 'แผงไม่แสดงส่วนความพร้อมรับนักท่องเที่ยวหรือสิ่งที่อยู่รอบ ๆ', 'Readiness and surroundings', 'The panel does not show readiness or surroundings'],
   'basemap': ['แผนที่ฐาน', 'ถนน แหล่งน้ำ และอาคารพื้นหลังอาจไม่แสดง ข้อมูลในแผงและตารางยังใช้ได้', 'Basemap', 'Roads, water and background buildings may be missing; the panel and the table still work'],
 };
 function partial(key) {
@@ -2075,6 +2153,7 @@ async function init() {
       onError: (code, e) => { partial('units'); console.warn('Building units unavailable', code, e); if (state.loaded) updateSpatialLayers(); }});
     state.buildingUnits.loadIndex();
 
+    loadAreasContext();
     restoreFromURL();
     $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
     try { $('theme').value = localStorage.getItem(THEME_KEY) || 'auto'; } catch {}

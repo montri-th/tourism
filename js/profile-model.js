@@ -122,15 +122,16 @@ export const SAME_POINT_LIMIT = 8;
  * Round a record: the records of every account (attractions, activities, communities) whose points lie within
  * `radius` in a straight line of its point, nearest first — counts per account and the nearest few. Reads every row
  * of the dataset (`allRows`), so it does not move with the filters. Rows at the very same point are counted here and
- * also listed apart (samePoint).
+ * also listed apart (samePoint). `exclude` (0.2.0): the row indices the river rule puts beyond the radius (across a
+ * barrier river with no crossing near enough; data/context/around `d1`), left out.
  */
-export function nearbyOf(row, allRows, {radius = NEARBY_RADIUS_M, limit = NEARBY_LIMIT} = {}) {
+export function nearbyOf(row, allRows, {radius = NEARBY_RADIUS_M, limit = NEARBY_LIMIT, exclude = null} = {}) {
   if (!hasPoint(row)) return null;
   const dLat = radius / 110574, dLon = radius / (111320 * Math.cos((row.latitude * Math.PI) / 180));
   const by = new Map(KIND_IDS.map(k => [k, []]));
   const samePoint = [];
   for (const r of allRows) {
-    if (r === row || !hasPoint(r)) continue;
+    if (r === row || !hasPoint(r) || exclude?.has(r.index)) continue;
     if (Math.abs(r.latitude - row.latitude) > dLat || Math.abs(r.longitude - row.longitude) > dLon) continue;
     const m = distanceM(row.latitude, row.longitude, r.latitude, r.longitude);
     if (m > radius) continue;
@@ -145,12 +146,12 @@ export function nearbyOf(row, allRows, {radius = NEARBY_RADIUS_M, limit = NEARBY
 }
 
 /** A record's panel: its district, the records round it, and the other records of its account in its district. */
-export function buildPlaceDetail(row, {scopeRows, allRows, index, groups, building = null}) {
+export function buildPlaceDetail(row, {scopeRows, allRows, index, groups, building = null, exclude = null}) {
   if (!row) return null;
   const area = row.area ? index.byId.get(row.area) || null : null;
   const sameArea = row.area ? scopeRows.filter(r => r.area === row.area && r.id !== row.id) : [];
   return {row, area, words: levelWords(row.province), group: groups[row.group], building,
-    nearby: nearbyOf(row, allRows),
+    nearby: nearbyOf(row, allRows, {exclude}),
     sameArea: {count: sameArea.length}};
 }
 
