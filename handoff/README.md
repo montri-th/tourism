@@ -1,4 +1,4 @@
-# CityMETER Tourism — handoff
+# CityMETER Tourist Destination — handoff (CityMETER Tourism until 0.1.4)
 
 สำหรับนักพัฒนาที่รับงานต่อ เอกสารในโฟลเดอร์นี้มีสองรูปแบบที่ต้องตรงกัน: Markdown สำหรับคนอ่าน และ JSON (schema `handoff.schema.json` 1.5.0) สำหรับเครื่องตรวจ (`tests/release.test.js` ตรวจ schema และเลขรุ่น)
 

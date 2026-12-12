@@ -1,4 +1,4 @@
-# CityMETER Tourism — first useful value
+# CityMETER Tourist Destination — first useful value
 
 Build Card ของสัญญาการใช้งานครั้งแรกของเดโมนี้ ใช้ LDS 0.9.7 release `v0.9.7-owner.1` เอกสาร standalone `lds-0.9.7-landometer-standalone-r1` SHA-256 `d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96` (สเกล `count`) และอ่าน Location Intelligence Profile `location-intelligence-profile-lds-0.9.7-r1` SHA-256 `5d4856041709735d3a04d4a510a88b551df86c211fdcab8a0707e8fe7c9efc3b` โดยไม่ใช้กับมาตรวัดใด (ยอดรายการไม่ใช่ capacity) ไม่ใช่ใบรับรองความสอดคล้องทั้งระบบหรือผลผ่านทุกเบราว์เซอร์
 

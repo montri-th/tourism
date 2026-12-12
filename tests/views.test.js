@@ -39,7 +39,7 @@ test('every panel view ends with one provenance line — dataset · source · da
     for (const [name, html] of Object.entries(views(kind))) {
       const t = text(html), where = `${kind} ${name}`;
       for (const k of ['dataset', 'source', 'date', 'boundary']) assert.equal((html.match(new RegExp(`data-prov="${k}"`, 'g')) || []).length, 1, `${where}: ${k}`);
-      assert.ok(t.includes('ชุดข้อมูล CityMETER Tourism'), `${where}: dataset`);
+      assert.ok(t.includes('ชุดข้อมูล CityMETER Tourist Destination'), `${where}: dataset`);
       assert.ok(t.includes(`แหล่ง จาก CityMETER production · ${SUPPLY[kind]}`), `${where}: source`);
       assert.ok(t.includes('อ่านข้อมูล 27 พ.ย. 2569'), `${where}: date — the read of the research master`);
       assert.ok(/ขอบเขต \S/.test(t), `${where}: boundary`);

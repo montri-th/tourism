@@ -1,8 +1,14 @@
-# CityMETER · Tourism
+# CityMETER · Tourist Destination
 
-> Tourism supply records across Thailand by district (เขต/อำเภอ): attractions, activities and tourism communities as CityMETER production lists them (Attraction, Activity and Community Supply), read back in full by the research team, one account at a time, with straight-line distance to rail stations (CityMETER Transit) and what lies around each record within 1 km. A Landometer CityMETER public demo, release 0.1.1 (2026-11-27). Research master read 2026-11-27.
+> Thailand’s tourist destinations and how ready their surroundings are, by destination, district (เขต/อำเภอ) and province — the tourism supply records attractions, activities and tourism communities as CityMETER production lists them (Attraction, Activity and Community Supply), read back in full by the research team, one account at a time, with straight-line distance to rail stations (CityMETER Transit) and what lies around each record within 1 km. A Landometer CityMETER public demo, release 0.1.1 (2026-11-27). Research master read 2026-11-27.
 
 What one figure means:
+- rooms = the rooms CityMETER · Hotel records (montri-th/hotel@0e62d2e, release 0.7.9), not rooms free a night; lodging without a room figure makes rooms unknown, never 0.
+- guests a year (estimate) = a model: each lodging record's rooms × its province's guests per recorded room (Ministry of Tourism and Sports, Table 17.1, 2024); provinces show the ministry's own guests, visitors and occupancy. Never a count of people.
+- level = the mid-rank percentile among the peers (928 districts, 77 provinces, or the records of one kind), five bars 0–19 … 80–100; a zero has no level.
+- around a record (1, 3, 5 km) = straight lines on the record's bank; across a barrier river (แม่น้ำ…) through the nearest bridge, road tunnel, footbridge or metro crossing, ferries not counted (Commercial District's rule; OpenStreetMap data to 2026-11-24).
+- many attractions, few rooms = the destinations' level at 50 or more and the rooms' level under 50 among the same peers: a position, not proof of unmet demand.
+- busy / quiet month = the months with the most / fewest activity records of 2023–2025 in the source (it lists few activities after June 2026), not visitor numbers.
 - attractions (แห่ง) = rows of 01_ATTRACTIONS: attraction records as CityMETER production lists them (production describes them as TAT-listed). Whether a place is open today is not checked; not a census of places open to visitors.
 - activities (รายการ) = rows of 02_ACTIVITIES: one dated round of an activity (the same festival in two years is two rows), with the dates the source gives (2022–2027). Not an event that is still held, not attendance.
 - communities (ชุมชน) = rows of 03_COMMUNITIES: community records (production describes them as SAC-listed); the point is the source's reference point of the community's area, often shared by several communities — not a surveyed location or a boundary.
@@ -10,13 +16,15 @@ What one figure means:
 - districts = CityMETER production districts under the record's point (codes as in https://landometer.com/v3/citymeter/{province}/D/{district}?d=tourism); the province is always the source's.
 - distances = straight lines between points, not routes, travel times or catchments.
 
-Snapshot (release 0.1.1, figures of 0.1.0; fixtures, recompute from data):
+Snapshot (release 0.2.0, rows of 0.1.0; fixtures, recompute from data):
+- 119 of 928 districts and 7 of 77 provinces are “many attractions, few rooms”; e.g. Mae Wang, Chiang Mai: 21 attractions, 137 rooms.
+- 5,403 activities touch 2023–2025; the busiest month is December (768), the quietest January (413).
 - 8,454 attractions, 6,379 activities, 2,016 communities (five source records named as system tests are left out and listed); every row has a point.
 - Attractions: 25% of Bangkok's 626 attractions are in Phra Nakhon, Pathum Wan and Dusit (154); 30% of those are within 500 m of an operating rail station, against 28% in the rest of Bangkok; the district with the most attractions is Mueang Chiang Mai (111).
 - Activities: 88% of Chiang Mai's 812 activity rounds are in Mueang Chiang Mai, Mae Rim and San Kamphaeng (716).
 - Communities: Raman, Yala holds 55 communities, more than any district of Chiang Mai (the province with the most, 259).
 
-Deep links (https://montri-th.github.io/tourism/, the shared CityMETER address grammar):
+Deep links (https://montri-th.github.io/touristdestination/, the shared CityMETER address grammar):
 - ?m=activity | ?m=community — read activities or communities instead of attractions
 - ?at={province} | ?at={province}/D/{district} — e.g. BKK, CMI, BKK/D/1001 (production codes)
 - ?f.group={group id} · ?f.type={type id} · ?f.year={start year, CE} · ?f.province={code} · ?f.search={text}
@@ -24,10 +32,10 @@ Deep links (https://montri-th.github.io/tourism/, the shared CityMETER address g
 - ?view={areas|mix|types} · ?lang=en
 
 Data and method:
-- [Product statement](https://montri-th.github.io/tourism/PRODUCT_STATEMENT.md): users, problem, claim boundary
-- [Data and method](https://montri-th.github.io/tourism/DATA_METHOD.md): sources, accounts, district matching, context joins, limits
-- [Dataset](https://montri-th.github.io/tourism/data/tourism.json): columnar rows + dictionaries + provenance (meta)
-- [Developer handoff](https://montri-th.github.io/tourism/handoff/START_HERE.md)
+- [Product statement](https://montri-th.github.io/touristdestination/PRODUCT_STATEMENT.md): users, problem, claim boundary
+- [Data and method](https://montri-th.github.io/touristdestination/DATA_METHOD.md): sources, accounts, district matching, context joins, limits
+- [Dataset](https://montri-th.github.io/touristdestination/data/tourism.json): columnar rows + dictionaries + provenance (meta)
+- [Developer handoff](https://montri-th.github.io/touristdestination/handoff/START_HERE.md)
 
 Map reading: one symbol per record, one size; colour and shape = the record's group. Choosing an attraction or an activity opens a two-point perspective of the drawn building under its point (or nearest within 150 m) — a camera choice, not a claim that the record is in it. A community fits the ground round its reference point.
 

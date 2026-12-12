@@ -1,4 +1,4 @@
-# CityMETER Tourism — Implementation Plan (0.1.1)
+# CityMETER Tourist Destination — Implementation Plan (0.2.0; tasks of 0.1.x below)
 
 ฉบับเครื่องอ่าน: `implementation-plan.json` (schema 1.5.0) · ฐานโค้ด: CityMETER Hotel 0.7.5 (montri-th/hotel @1cdd2e3) บน citymeter-shell 0.6.6
 

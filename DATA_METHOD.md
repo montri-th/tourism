@@ -1,8 +1,10 @@
-# CityMETER · Tourism — data and method
+# CityMETER · Tourist Destination — data and method
 
-How `data/tourism.json` is built, what one row and one figure mean, and what the demo never claims. Every number below
-is a snapshot of release 0.1.1 (the data of 0.1.0, built 2026-11-27 from the research master read the same day); the page computes
-everything from the data at run time, so these are fixtures, not constants.
+How `data/tourism.json` and `data/context/` are built, what one row and one figure mean, and what the demo never claims.
+Every number below is a snapshot of release 0.2.0 (the rows of 0.1.0, built 2026-11-27 from the research master read
+the same day; the context of 0.2.0, built 2026-12-12); the page computes the rest from the data at run time, so these
+are fixtures, not constants. Release 0.2.0 renamed the demo from Tourism to Tourist Destination (owner 2026-12-12); the
+rows are unchanged, so `data/tourism.json` keeps its name and its `meta.dataset` of the 2026-11-27 build.
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร
 
@@ -15,6 +17,12 @@ everything from the data at run time, so these are fixtures, not constants.
 - **เขต/อำเภอ** = เขต/อำเภอของ CityMETER production ที่จุดของรายการตกอยู่ จังหวัดเป็นของแหล่งเสมอ (§3)
 - **ระยะ** = เส้นตรงระหว่างจุด ไม่ใช่เส้นทาง เวลาเดินทาง หรือพื้นที่ให้บริการ
 - **0** ในพื้นที่ = แหล่งไม่มีรายการของชุดนั้นในพื้นที่นั้น (measured zero ของชุดข้อมูลระดับประเทศ) ไม่ได้แปลว่าไม่มีสถานที่ท่องเที่ยวจริง
+- **ระดับ** = ตำแหน่งเทียบกลุ่ม (เปอร์เซ็นไทล์กลางอันดับ 0–100) ในกลุ่มที่บอกไว้: 928 เขต/อำเภอ · 77 จังหวัด · ทุกรายการชนิดเดียวกัน แท่งห้าขั้น = 0–19 · 20–39 · 40–59 · 60–79 · 80–100 ค่า 0 ไม่มีระดับ (§12)
+- **ห้องพัก** = ห้องที่ CityMETER Hotel บันทึก ไม่ใช่ห้องว่างต่อคืน ที่พักที่ไม่มีตัวเลขห้องทำให้ห้องเป็น “ไม่ทราบ” ไม่ใช่ 0 (§12)
+- **ผู้เข้าพักต่อปี (ประมาณ)** = แบบจำลอง: ห้องของแต่ละที่พัก × ผู้เข้าพักต่อห้องของจังหวัดนั้น (กระทรวงการท่องเที่ยวและกีฬา ปี 2567) ไม่ใช่การนับคน ระดับจังหวัดแสดงตัวเลขของกระทรวงตรง ๆ (§12)
+- **รอบแหล่งนี้** = สิ่งที่อยู่ใน 1, 3 และ 5 กม. ฝั่งเดียวกันวัดระยะตรง อีกฝั่งแม่น้ำวัดผ่านสะพาน อุโมงค์ สะพานคนเดิน หรือรถไฟฟ้าที่ข้ามจริง ไม่นับเรือข้ามฟาก (§13)
+- **แหล่งมาก ห้องพักน้อย** = ระดับแหล่งท่องเที่ยวตั้งแต่ 50 และระดับห้องพักต่ำกว่า 50 ในกลุ่มเดียวกัน เป็นตำแหน่งเทียบกลุ่ม ไม่ใช่หลักฐานว่าความต้องการเกินห้อง (§14)
+- **เดือนคึก / เงียบ** = เดือนที่ต้นทางมีรายการกิจกรรมมาก / น้อยที่สุดในปี 2566–2568 ไม่ใช่เดือนที่นักท่องเที่ยวมาก / น้อย (§15)
 
 ## 1. Sources
 
@@ -90,10 +98,11 @@ Street View for it, and fits the ground round the point instead.
   within 2 km (`rail`, `railM`) and its nearest station under construction within 2 km (`rail2`, `rail2M`), straight
   line from the row's point to the station's reference point. “ใกล้รถไฟฟ้า” = within 500 m of an operating station.
   Stations under construction are never a service.
-- **Around (page time):** a record's panel counts the records of every account within 1 km in a straight line and lists
-  the nearest three of each (`js/profile-model.js#nearbyOf`); records on the very same point are listed apart.
-- **Hotel:** every district panel links the same district in CityMETER · Hotel (`?at={province}/D/{district}`). No hotel
-  data is read here.
+- **Around (page time):** a record's panel lists the records of every account within 1 km in a straight line, the
+  nearest three of each (`js/profile-model.js#nearbyOf`), leaving out the records the river rule puts beyond 1 km
+  (`data/context/around/{PROV}.json` `d1`, §13); records on the very same point are listed apart.
+- **Hotel:** every district panel links the same district in CityMETER · Hotel (`?at={province}/D/{district}`). Since
+  0.2.0 the context reads the Hotel data at build time (§12).
 
 ## 6. What the page computes
 
@@ -103,7 +112,8 @@ Street View for it, and fits the ground round the point instead.
   rest of the province (shown only where a station is near); the district with the most outside the province.
 - District and province rankings, group, type, year and community-type bars, the district × group (or community type)
   matrix, the station radius list, the table: all counts of records of one account.
-- Nothing is estimated, weighted, interpolated or modelled.
+- Nothing of the above is estimated, weighted, interpolated or modelled. The context (§§ 12–15) adds one model, guests
+  a year, always named “ประมาณ” on screen.
 
 ## 7. Colour and categorical rules
 
@@ -153,6 +163,60 @@ not a claim that the record is in it.
 7. Rights: the sheet records the three production read-backs as `review_required`; upstream terms (TAT, SAC) are for the
    owner to confirm.
 
+## 12. Readiness of districts and provinces (`data/context/areas.json`, 0.2.0)
+
+Built by `scripts/build-context.py` (§10). Every district of the area index (928) and every province (77):
+
+| Measure | Unit | Source and rule |
+|---|---|---|
+| `dest` · `act` · `com` | แห่ง · รายการ · ชุมชน | rows of `data/tourism.json` by their district and province (§3) |
+| `hotels` · `rooms` | records · rooms | `montri-th/hotel@0e62d2e` `data/hotels.json` (release 0.7.9, checked 2026-11-08, SHA-256 `0d63ba36…ec107`): every lodging record by the district and province the Hotel build gave it; rooms = the recorded rooms of the records with a room figure (30,650 of 30,729; 1,033,157 rooms). A district with lodging but no room figure shows rooms as unknown, never 0 |
+| `guests` | people a year | the model of Commercial District: each lodging record's rooms × its province's guests ÷ the province's recorded rooms. The guests are the Ministry of Tourism and Sports' Table 17.1, 2567 (as of 13 Jan 2568, published by the NSO; `scripts/context/mots-t17.1-2567.tsv`, the file Commercial District pins, SHA-256 `20ef47fd…d510`), checked: every region's provinces add up to its row and the regions with Bangkok to the kingdom (162,546,880 guests; 350,957,907 visitors). The build stops unless every province's modelled guests add up to the ministry's figure |
+| `guestsMots` · `visitors` · `occ` | people · people · % | provinces only: the ministry's own guests, visitors and occupancy of 2567 |
+| `rail` | stations | operating stations of CityMETER · Transit (`transit-data-2026-10-31-r1`, the same pin as §5) inside the district outlines of `data/frames/` |
+
+**Levels:** for every measure, the mid-rank percentile 100 × (below + ½ equal) ÷ n among the peers (928 districts or 77
+provinces); the page draws five bars (0–19 … 80–100) filled with the LDS `count` sample of the percentile and an
+outline, and gives a zero no level.
+
+## 13. Around a record — the river rule (`data/context/around/{PROV}.json`, 0.2.0)
+
+For every record (all 16,849 have a point; 12,755 distinct points), what lies within 1, 3 and 5 km: other destinations,
+activities and communities of `data/tourism.json` (the record itself not counted), lodging records, their recorded rooms
+and modelled guests (§12), operating rail stations. Each count's level is the mid-rank percentile among the records of
+the same kind (8,454 attractions · 6,379 activities · 2,016 communities).
+
+**The river rule** (owner 2026-11-29: every demo counts as Commercial District does): on the record's bank the distance
+is the straight line; a place across a barrier river is measured through the nearest crossing (record → crossing →
+place, each leg a straight line, chained where a river forks), never less than the straight line. Barrier rivers and
+crossings are Commercial District's (`scripts/crossing/rivers.py` and `banks.py`, byte for byte from
+`montri-th/commercialdistrict@be4c6f2`; Shopping Center D70): `waterway=river` ways named แม่น้ำ…, with the gaps and
+river mouths that rule closes; crossings are road bridges and tunnels of every class, footbridges and metro lines —
+ferries not counted (`--crossing-kinds no-ferry`). The OpenStreetMap file is the one Commercial District pinned
+(Geofabrik `thailand-261124.osm.pbf`, data to 2026-11-24, SHA-256 `62b496bf…12d24`); the cache built from it stays
+outside the repository. The land is drawn on a 20 m raster round each point (±10 km).
+
+Per record and radius the file also keeps `x`: [places across a river counted through a crossing, places within the
+straight radius left out because the way round is longer], and `rv` the barrier rivers in the 5 km window; `d1` lists the
+rows the rule puts beyond 1 km, which the nearby list (§5) leaves out. `cal`: the activities within 3 km under the
+same rule, by calendar month (§15).
+
+## 14. Destinations against rooms (0.2.0)
+
+Four groups at level 50 on both axes — แหล่งมาก/น้อย × ห้องพักมาก/น้อย — the same at every level: a district or a
+province (its destinations' level against its rooms' level among the peers of §12) and a destination (the level of the
+other destinations within 3 km against the level of the rooms within 3 km, among the 8,454 attractions; the country's
+attractions drawn as a 10 × 10 grid of counts). A group is a position among the peers of this dataset, not proof of
+demand or of unmet demand. Snapshot: 119 of 928 districts and 7 of 77 provinces are แหล่งมาก ห้องพักน้อย.
+
+## 15. Activities through the year (0.2.0)
+
+An activity touches every calendar month from its start to its end (its start alone when the end is before it). The
+calendar holds 2566–2568 (2023–2025): the source lists few activities after June 2569 (Jul–Dec 2569: 13, 4, 4, 5, 6, 7
+starts; read 2026-11-27), so 2569 would read as quiet months that are only months not yet listed. Snapshot: 5,403
+activities touch 2566–2568; by month 413 · 549 · 576 · 741 · 453 · 449 · 445 · 455 · 416 · 475 · 663 · 768 (Jan–Dec).
+The busiest and quietest months are named under the bars; a quiet month is a month with few records in the source.
+
 ## 10. Rebuild
 
 ```sh
@@ -163,3 +227,15 @@ python3 -I scripts/build-data.py --sheet <research master .xlsx> --index data/ar
 The build stops when `12_PROVINCES` does not reconcile, when a community type or an attraction type is outside the
 vocabulary (or has no English label), or when a district is not in the area index. `npm test` then checks the rows
 against the report.
+
+The context (0.2.0, §§ 12–15) — the rivers cache from the pinned OpenStreetMap file outside the repository, then the
+context files:
+
+```sh
+python3 -I scripts/crossing/rivers.py --osm <thailand-261124.osm.pbf> --out <rivers.pkl outside the repository>
+python3 -I scripts/build-context.py --hotel <montri-th/hotel@0e62d2e data/hotels.json> --rivers <rivers.pkl> \
+  --rivers-sha256 <its SHA-256> --crossing-kinds no-ferry
+```
+
+`--draft` writes straight-line counts for a look only; `tests/context.test.js` refuses them (a published file names its
+crossing cache).
