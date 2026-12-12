@@ -399,6 +399,7 @@ export default {
   patterns: [
     // 0.2.0 Tourist Destination (js/context.js)
     [/^ระดับ ([\d,]+)$/, 'level $1'],
+    [/^รัศมี ([\d,.]+) กม\.$/, 'Radius $1 km'],
     [/^ระดับเทียบ ([\d,]+) (เขต\/อำเภอ|จังหวัด|แหล่งท่องเที่ยว|กิจกรรม|ชุมชน)$/, (m) => `level among ${m[1]} ${{'เขต/อำเภอ': 'districts', 'จังหวัด': 'provinces', 'แหล่งท่องเที่ยว': 'attractions', 'กิจกรรม': 'activities', 'ชุมชน': 'communities'}[m[2]]}`],
     [/^([\d,]+) (เขต\/อำเภอ|จังหวัด) · ระดับ$/, (m) => `${m[1]} ${m[2] === 'จังหวัด' ? 'provinces' : 'districts'} · levels`],
     [/^ที่พัก ([\d,]+) แห่ง$/, (m, t) => `${m[1]} ${t.plural(m[1], 'place', 'places')} to stay`],

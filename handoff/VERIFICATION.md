@@ -1,4 +1,32 @@
-# CityMETER Tourism 0.1.1 — verification
+# CityMETER Tourist Destination — verification
+
+## 0.2.0 and 0.2.1 · 12 ธ.ค. 2569 (Tourist Destination)
+
+Release 0.2.0 (merge `a89b500`, cache tag `?v=20261212-r1`, citymeter-shell 0.6.10) and 0.2.1 (the English announcement of
+the radius switch, cache tag `?v=20261212-r2`). The repository was renamed montri-th/tourism → montri-th/touristdestination
+by the owner in GitHub settings at 11:55 (the session may not change repository settings).
+
+- **Unit tests:** `npm test` 175 pass, 0 fail (`tests/context.test.js` 6 tests: the published context names its crossing cache,
+  928 districts and 77 provinces with a level for every measure, modelled guests add up to the ministry in every province,
+  every record once with counts that never fall as the radius grows, the calendar's months, the views' words and unknowns).
+- **River rule:** `thailand-261124.osm.pbf` read from the owner's Downloads (SHA-256 `62b496bf…12d24`, 330,871,226 bytes);
+  `scripts/crossing/rivers.py` wrote the cache SHA-256 `cd1e1442…69fc`, the very cache Commercial District records
+  (`data/around.json` `meta.crossing.cacheSha256`): 1,277 named ways, 42 gaps, 29 mouths, 3,264 crossings (ferries 90 not
+  counted). Wat Arun at 1 km: Wat Pho across the Chao Phraya is left out (29 places dropped, 4 counted through a crossing).
+- **Local walk (headless Chrome, draft and final data):** Thai and English — the country, Bangkok, Chiang Mai, Mueang Chiang
+  Mai, Wat Arun, Doi Suthep, an activity, a community: `__citymeterI18n.missing` empty; the calendar table and every context
+  section keep the panel's width (the family table's 820 px minimum overridden).
+- **Live, citymeter.pages.dev** (deploy run 48933655221, deployment `93ec77e8`): 138 / 138 live checks passed; demo family
+  check (live; pass) — touristdestination `a89b500`, shell 0.6.10, 22 demos; `_redirects` uploaded:
+  `/tourism/?d=tourism&at=CMI` opened `/touristdestination/?d=tourism&at=CMI` (query kept). Chiang Mai (Thai): readiness
+  tiles with the ministry's 2567 figures and levels among 77 provinces, the finding “เชียงใหม่ อยู่กลุ่ม “แหล่งมาก ห้องพักมาก”
+  (32 จาก 77 จังหวัด)”, the provenance line with CityMETER Hotel and the ministry's table. Wat Arun (English): six tiles at
+  3 km and at 1 km, the Chao Phraya note, the nearby list at 1 km under the rule (20 other attractions). Phone width (393 ×
+  740 iframe on the same origin): a destination, a district, Bangkok in English and an activity — no context section wider
+  than the panel, missing empty but for “รัศมี 1 กม.” (the radius announcement), fixed in 0.2.1.
+- **GitHub Pages:** montri-th.github.io/touristdestination/ deployed `a89b500` (success, 04:55 UTC).
+
+## 0.1.1 · 27 พ.ย. 2569
 
 Release 0.1.1 · 27 พ.ย. 2569 (0.1.0 the same day, commit `6509d49`) · research master read 2026-11-27 (export SHA-256 `c43868f3…1411ef`) · cache tag `?v=20261127-r2` · citymeter-shell 0.6.6.
 

@@ -2,7 +2,7 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-touristdestination",
-  "productVersion": "0.2.0",
+  "productVersion": "0.2.1",
   "updatedOn": "2026-12-12",
   "documentType": "product-brief",
   "datasetReadOn": "2026-11-27",
@@ -30,6 +30,7 @@
     "CityMETER production"
   ],
   "changesSince": {
+    "0.2.1": "the radius switch announces itself in English (“Radius 1 km”; the live English harvest of 0.2.0 found “รัศมี 1 กม.” in the screen-reader announcement)",
     "0.2.0": "Tourist Destination (owner 2026-12-12): repository, URL and page reframed from Tourism to Tourist Destination up to the product statement; the panel explains readiness with data visuals as Commercial District and Shopping Center do — readiness tiles with levels among 928 districts or 77 provinces, destinations × rooms quadrant, activity calendar (2566–2568), group shares against the whole country, and «รอบแหล่งนี้» at 1, 3 and 5 km under the river rule (data/context/, scripts/build-context.py)",
     "0.1.1": "the buildings credit of the map reads in English (“| อาคาร:” was left Thai, live walk 2026-11-27); live verification recorded in VERIFICATION.md",
     "0.1.0": "first release (owner 2026-11-27): the CityMETER Hotel 0.7.5 contract on the three tourism supply accounts; citymeter-shell 0.6.6 (Tourism in the dataset picker)"
@@ -485,7 +486,7 @@
     "site": "GitHub Pages from main /root",
     "handoff": "dist/CityMETER-TouristDestination-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
     "liveCheck": "npm run verify:live",
-    "cacheTag": "?v=20261212-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
+    "cacheTag": "?v=20261212-r2 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
   },
   "namesContract": {
     "th": "the source’s Thai name",

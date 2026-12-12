@@ -1,6 +1,6 @@
 {
   "name": "citymeter-touristdestination",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "CityMETER · Tourist Destination — district-first 3D map of Thailand’s tourist destinations and how ready their surroundings are: rooms, modelled guests, rail, activities through the year and communities within 1, 3 and 5 km (river crossings counted through real crossings), levels among every destination, district and province.",
